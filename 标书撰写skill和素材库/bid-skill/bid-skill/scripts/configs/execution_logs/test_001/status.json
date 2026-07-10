@@ -1,0 +1,33 @@
+{
+  "execution_id": "test_001",
+  "start_time": "2026-07-09T14:54:03",
+  "start_timestamp": 1783580043.3983574,
+  "status": "completed",
+  "items": {
+    "商务技术文件": {
+      "title": "商务技术文件-标项一",
+      "status": "running",
+      "start_time": "2026-07-09T14:54:18",
+      "end_time": null,
+      "duration": null,
+      "error": null,
+      "start_timestamp": 1783580058.1738663
+    },
+    "价格文件": {
+      "title": "价格文件-标项一",
+      "status": "pending",
+      "start_time": null,
+      "end_time": null,
+      "duration": null,
+      "error": null
+    }
+  },
+  "end_time": "2026-07-09T14:54:31",
+  "total_duration": 27.65171980857849,
+  "summary": {
+    "total": 2,
+    "completed": 0,
+    "failed": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_comment": "附件需求结构化配置：标题→素材key映射、素材key→中文标签、图片尺寸规则",
+
+  "title_attachment_map": {
+    "企业法人营业执照副本": ["company_license"],
+    "法定代表人身份证复印件（正反面）": ["legal_representative_id_front", "legal_representative_id_back"],
+    "授权代理人身份证复印件（正反面）": ["authorized_representative_id_front", "authorized_representative_id_back"],
+    "投标保证金缴纳凭证": ["bid_bond_deposit_receipt", "bank_account_info", "bank_account_permit"],
+    "信用中国网站截图": ["credit_china_screenshot"],
+    "从业年限": ["years_of_experience_pages"]
+  },
+
+  "attachment_labels": {
+    "bid_bond_deposit_receipt": "投标保证金银行转账凭证",
+    "bank_account_info": "基本存款账户信息表",
+    "bank_account_permit": "开户许可证",
+    "company_license": "营业执照",
+    "legal_representative_id_front": "法定代表人身份证正面",
+    "legal_representative_id_back": "法定代表人身份证反面",
+    "authorized_representative_id_front": "授权代理人身份证正面",
+    "authorized_representative_id_back": "授权代理人身份证反面",
+    "credit_china_screenshot": "信用中国网站截图"
+  },
+
+  "image_width_rules": {
+    "default_inches": 5.0,
+    "keyword_overrides": {
+      "身份证": 2.8
+    }
+  }
+}

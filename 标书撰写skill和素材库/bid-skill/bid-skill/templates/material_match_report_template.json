@@ -1,0 +1,50 @@
+{
+  "$schema": "素材匹配报告模板 — Claude 在步骤 4 完成素材匹配后，逐条对账需求规格书并输出此报告",
+
+  "parse_run_id": "从 tender_parsed.json 复制",
+
+  "qualification_match": [
+    {
+      "req_id": "Q1",
+      "requirement": "资质要求描述（从 requirements_spec 复制）",
+      "status": "met / unmet / partial / needs_check",
+      "matched_evidence": "匹配的素材路径或描述",
+      "reasoning": "判断依据：证书等级、有效期、覆盖范围等",
+      "gap": "无 / 描述具体缺口"
+    }
+  ],
+
+  "scoring_match": [
+    {
+      "item_id": "S1",
+      "item": "评分项名称（从 requirements_spec 复制）",
+      "max_score": 5,
+      "estimated_score": 4,
+      "confidence": "high / medium / low",
+      "matched_materials": ["素材路径1", "素材路径2"],
+      "reasoning": "判断依据：数量是否满足、类型是否匹配、时间是否在范围内",
+      "gap": "无 / 描述具体缺口（如：差1个同类业绩）"
+    }
+  ],
+
+  "missing_materials": [
+    {
+      "section": "关联的 section 标题",
+      "severity": "high / medium / low",
+      "reason": "缺失原因",
+      "suggested_action": "建议用户采取的操作"
+    }
+  ],
+
+  "summary": {
+    "total_qualifications": 0,
+    "qualifications_met": 0,
+    "qualifications_unmet": 0,
+    "qualifications_needs_check": 0,
+    "total_scoring_items": 0,
+    "estimated_total_score": "区间，如 72-78",
+    "max_possible_score": 100,
+    "missing_count": 0,
+    "high_severity_missing": 0
+  }
+}

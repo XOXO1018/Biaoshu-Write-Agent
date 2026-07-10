@@ -1,0 +1,81 @@
+{
+  "_comment": "标书质检报告模板 — Claude 语义审核后按此格式输出 review_report.json",
+
+  "overall_status": "passed | needs_review | at_risk",
+
+  "qualification_check": [
+    {
+      "id": "Q1",
+      "requirement": "招标文件原文要求",
+      "status": "passed | warning | failed | needs_human_check",
+      "evidence": "标书中对应的证据描述",
+      "section": "对应标书 section 标题",
+      "note": "补充说明（如有）"
+    }
+  ],
+
+  "scoring_estimate": {
+    "categories": [
+      {
+        "category": "价格评分 | 商务评审 | 暗标评审",
+        "max_total": 0,
+        "items": [
+          {
+            "id": "S1",
+            "item": "评分项名称",
+            "max_score": 0,
+            "estimated_score": "预估得分或区间",
+            "reasoning": "得分依据",
+            "status": "full | partial | zero | depends_on_input",
+            "weak_point": "薄弱点说明（如有）"
+          }
+        ]
+      }
+    ],
+    "total_estimate": "预估综合得分区间（不含价格分）",
+    "competitive_assessment": "竞争力评估（强/中/弱）"
+  },
+
+  "invalid_bid_check": [
+    {
+      "id": "R1",
+      "condition": "废标/无效投标条件",
+      "status": "passed | at_risk | needs_human_check | cannot_verify",
+      "evidence": "规避措施或当前状态",
+      "note": "补充说明"
+    }
+  ],
+
+  "section_status": [
+    {
+      "section_id": "section-xxx",
+      "title": "section 标题",
+      "status": "completed | completed_llm | partial | pending_human | empty",
+      "fill_mode": "fixed_form | evidence_attach | content_compose | docx_merge | skip",
+      "issues": ["问题列表（如有）"],
+      "review_note": "审核备注（如有）"
+    }
+  ],
+
+  "risk_items": [
+    {
+      "severity": "high | medium | low",
+      "category": "completeness | validity | compliance | quality",
+      "item": "风险项描述",
+      "impact": "影响说明",
+      "action": "建议处理方式"
+    }
+  ],
+
+  "human_action_required": [
+    "需要人工处理的事项清单（按紧急程度排序）"
+  ],
+
+  "review_metadata": {
+    "requirements_spec_path": "使用的 requirements_spec.json 路径",
+    "fill_actions_path": "使用的 fill_actions.json 路径",
+    "review_checklist_path": "使用的 review_checklist.json 路径",
+    "generated_bid_path": "审核的标书 docx 路径",
+    "review_timestamp": "审核时间"
+  }
+}

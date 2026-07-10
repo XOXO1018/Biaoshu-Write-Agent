@@ -1,0 +1,79 @@
+{
+  "_comment": "测试 fixture #1：物业服务采购 — 简单场景，基线基准",
+  "project_info": {
+    "project_name": "2026年XX大厦物业管理服务采购项目",
+    "bid_no": "TEST-2026-M001",
+    "purchaser": "XX市机关事务管理局",
+    "deadline": "2026-08-15 09:30:00",
+    "budget": 8000000
+  },
+  "chapters": [
+    {
+      "chapter_no": "第一章",
+      "title": "招标公告",
+      "sections": [
+        {"section_id": "sec-1-1", "title": "项目概况", "paragraphs": [{"text": "本项目为XX大厦物业管理服务采购，服务面积约50000平方米，服务期限3年"}]},
+        {"section_id": "sec-1-2", "title": "投标人资格要求", "paragraphs": [{"text": "投标人须具有独立法人资格，持有有效的营业执照；须具有物业服务企业资质证书（二级及以上）"}]},
+        {"section_id": "sec-1-3", "title": "招标文件获取时间及方式", "paragraphs": [{"text": "凡有意参加投标者，请于2026年7月15日至7月22日登录XX市公共资源交易平台下载招标文件"}]}
+      ]
+    },
+    {
+      "chapter_no": "第二章",
+      "title": "投标人须知",
+      "sections": [
+        {"section_id": "sec-2-1", "title": "投标文件的组成", "paragraphs": [{"text": "投标文件由商务技术文件和价格文件两部分组成。商务技术文件包括但不限于：投标函、法定代表人授权委托书、承诺函、投标人基本情况、资质证书、类似业绩、服务团队、服务方案等"}]},
+        {"section_id": "sec-2-2", "title": "投标保证金", "paragraphs": [{"text": "投标保证金金额：人民币捌万元整。投标人须在投标截止时间前将投标保证金汇入指定账户，并提供退款账户信息"}]},
+        {"section_id": "sec-2-3", "title": "关联企业投标要求", "paragraphs": [{"text": "单位负责人为同一人或者存在直接控股、管理关系的不同供应商，不得参加同一合同项下的采购活动。投标人须在投标文件中如实披露关联关系"}]}
+      ]
+    },
+    {
+      "chapter_no": "第三章",
+      "title": "评标办法",
+      "sections": [
+        {"section_id": "sec-3-1", "title": "评分标准", "paragraphs": [{"text": "采用综合评分法。商务技术部分80分，价格部分20分"}]},
+        {"section_id": "sec-3-2", "title": "技术评分", "paragraphs": [{"text": "服务方案（30分）、人员配置（20分）、类似业绩（15分）、企业信用（10分）、保密措施（5分）"}]},
+        {"section_id": "sec-3-3", "title": "商务评分", "paragraphs": [{"text": "投标报价（20分）。满足招标文件要求且投标价格最低的为评标基准价，每高于基准价1%扣1分"}]}
+      ]
+    },
+    {
+      "chapter_no": "第四章",
+      "title": "采购需求",
+      "sections": [
+        {"section_id": "sec-4-1", "title": "服务内容及范围", "paragraphs": [{"text": "包括但不限于：楼宇保洁、绿化养护、安全保卫、设施设备维护、客户服务等"}]},
+        {"section_id": "sec-4-2", "title": "人员配置要求", "paragraphs": [{"text": "项目负责人须具有3年以上物业管理经验，持有物业管理师资格证书；安保主管须持有保安员证"}]},
+        {"section_id": "sec-4-3", "title": "质量考核标准", "paragraphs": [{"text": "保洁合格率≥95%，设备完好率≥98%，客户满意度≥90%"}]}
+      ]
+    },
+    {
+      "chapter_no": "第五章",
+      "title": "合同主要条款",
+      "sections": [
+        {"section_id": "sec-5-1", "title": "合同偏离表", "paragraphs": [{"text": "投标人须对合同条款逐条响应，如有偏离须在合同偏离表中说明"}]},
+        {"section_id": "sec-5-2", "title": "技术偏离表", "paragraphs": [{"text": "投标人须对技术服务需求逐条响应，如有偏离须在技术偏离表中说明"}]}
+      ]
+    }
+  ],
+  "template_blocks": [
+    {"block_id": "blk-bid-cover", "title": "投标文件封面"},
+    {"block_id": "blk-review-index", "title": "评审索引表"},
+    {"block_id": "blk-letter-of-bid", "title": "投标函"},
+    {"block_id": "blk-auth-letter", "title": "法定代表人授权委托书"},
+    {"block_id": "blk-commitment", "title": "承诺函"},
+    {"block_id": "blk-integrity", "title": "诚信承诺书"},
+    {"block_id": "blk-bond-refund", "title": "投标保证金退款账户信息"},
+    {"block_id": "blk-intro", "title": "投标人基本情况表"},
+    {"block_id": "blk-related-party", "title": "关联方披露表"},
+    {"block_id": "blk-qualification", "title": "资质证书"},
+    {"block_id": "blk-performance", "title": "类似业绩"},
+    {"block_id": "blk-service-team", "title": "服务团队"},
+    {"block_id": "blk-service-plan", "title": "服务方案"},
+    {"block_id": "blk-confidentiality", "title": "保密措施"},
+    {"block_id": "blk-summary-table", "title": "投标报价汇总表"},
+    {"block_id": "blk-pricing-table", "title": "详细报价表"},
+    {"block_id": "blk-tech-deviation", "title": "技术偏离表"},
+    {"block_id": "blk-contract-deviation", "title": "合同偏离表"}
+  ],
+  "template_paragraphs": [],
+  "template_tables": [],
+  "section_ranges": {"sections": []}
+}

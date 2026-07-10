@@ -1,0 +1,852 @@
+# 标书撰写 Skill — Web 端技术方案（综合版）
+
+> 版本：v2.0 | 日期：2026-07-09 | 目标：让技术小白也能使用整个标书生成工作流
+>
+> 本方案综合了两个方案的优点：保留完整的异步架构设计，增加质量报告和配置管理模块，
+> 提供 MVP 快速启动路径，确保 Windows 环境兼容性。
+
+---
+
+## 一、总体架构
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         浏览器 (React 18)                           │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ │
+│  │ 任务列表 │ │ 执行计划 │ │ 缺口管理 │ │ 素材库   │ │ 质量报告 │ │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ │
+└───────────────────────────┬─────────────────────────────────────────┘
+                            │ HTTP / WebSocket
+┌───────────────────────────▼─────────────────────────────────────────┐
+│                       FastAPI 后端 (Python)                          │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐              │
+│  │ 任务 API │ │ 素材 API │ │ 质量 API │ │ WS 推送  │              │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘              │
+│                            │                                        │
+│  ┌─────────────────────────▼──────────────────────────────────┐    │
+│  │                    任务执行层                                 │    │
+│  │  ┌─────────────────┐    ┌─────────────────────────────┐    │    │
+│  │  │  FastAPI 异步    │ OR │  Celery + Redis（可选）       │    │    │
+│  │  │  BackgroundTasks │    │  适合多 Worker 场景           │    │    │
+│  │  └─────────────────┘    └─────────────────────────────┘    │    │
+│  │                            │                                │    │
+│  │  ┌─────────────────────────▼───────────────────────────┐   │    │
+│  │  │           调用现有 bid-skill 脚本（零修改）             │   │    │
+│  │  │  tender_parser / step_0_plan / run_bid_pipeline      │   │    │
+│  │  └─────────────────────────────────────────────────────┘   │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│                            │                                        │
+│  ┌─────────────────────────▼──────────────────────────────────┐    │
+│  │                    数据存储层                                 │    │
+│  │  ┌──────────┐  ┌──────────────────┐  ┌──────────────────┐ │    │
+│  │  │  SQLite  │  │ 本地文件系统      │  │ 内存/Redis 缓存  │ │    │
+│  │  │ (任务元数据)│  │ (workspace/{id}/)│  │ (进度状态)       │ │    │
+│  │  └──────────┘  └──────────────────┘  └──────────────────┘ │    │
+│  └────────────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────────────┘
+                            │
+┌───────────────────────────▼─────────────────────────────────────────┐
+│                      现有 bid-skill 项目                             │
+│  素材库 / 管道脚本 / Builders / 质量审核                              │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### 核心原则
+
+1. **不修改 bid-skill 任何一行代码**，最小侵入，渐进上线
+2. **Python 后端直接 import 管道模块**，零序列化开销
+3. **渐进式架构**：MVP 用简单异步，需要时再引入 Celery + Redis
+
+---
+
+## 二、技术选型
+
+### 2.1 技术栈
+
+| 层 | 选型 | 理由 |
+|----|------|------|
+| 前端 | **React 18 + Vite + Ant Design 5** | 国内企业用户熟悉的 UI；表格/表单/上传/进度条组件开箱即用 |
+| 后端 | **FastAPI** | 与 bid-skill 同语言；原生 WebSocket 支持；异步高性能 |
+| 任务队列 | **方案 A: BackgroundTasks（MVP）** / **方案 B: Celery + Redis（完整版）** | MVP 阶段无需 Redis，需要多 Worker 时再引入 |
+| 元数据存储 | **SQLite** | 任务记录百条级，零部署成本 |
+| 文件存储 | **本地文件系统（workspace/{task_id}/）** | 素材库与模板均在本地，零延迟 |
+| 部署 | **单机直接启动** / **Docker Compose（可选）** | 目标用户是中小企业 Windows 单机 |
+
+### 2.2 渐进式架构选择
+
+| 阶段 | 任务队列 | 适用场景 |
+|------|----------|----------|
+| **MVP（1-3 周）** | FastAPI BackgroundTasks | 单用户、单任务、快速验证 |
+| **V1（4-5 周）** | + asyncio 并发 | 多标项并行执行 |
+| **V2（6 周+）** | + Celery + Redis | 多 Worker、分布式、生产环境 |
+
+---
+
+## 三、核心功能模块
+
+### 3.1 页面结构（5 个 Tab）
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│  标书生成系统                                          [新建任务]   │
+├─────────────────────────────────────────────────────────────────────┤
+│  [任务列表]  [执行计划]  [缺口管理]  [素材库]  [质量报告]  [设置]    │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│   任务列表页（默认）：                                                │
+│   ┌────┬──────────┬────────┬──────┬───────────────────────┐        │
+│   │ ID │ 项目名    │ 状态   │ 进度 │ 操作                   │        │
+│   ├────┼──────────┼────────┼──────┼───────────────────────┤        │
+│   │ 01 │ XX银行招标 │ 已完成  │ 100% │ [下载] [查看] [质量报告]│        │
+│   │ 02 │ YY地产招标 │ 执行中  │ 67%  │ [查看进度]             │        │
+│   │ 03 │ ZZ集团招标 │ 有缺口  │ 100% │ [处理缺口] [下载]      │        │
+│   └────┴──────────┴────────┴──────┴───────────────────────┘        │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### 3.2 五个核心模块
+
+| 模块 | 功能 | 核心交互 |
+|------|------|----------|
+| **任务列表** | 任务 CRUD、状态总览 | 上传 PDF、查看进度、下载产物 |
+| **执行计划** | 可视化渲染 execution_plan.json | 确认 DocType 匹配、处理缺口 |
+| **缺口管理** | 追踪 capability_gaps、生成 Builder 脚手架 | 查看缺口统计、触发脚手架生成 |
+| **素材库** | 浏览 4000+ 图片、搜索文字素材 | 按类型筛选、查看证书信息 |
+| **质量报告** | 查看 quality_report / semantic_review | 查看评级、预估得分、风险项 |
+| **设置** | 配置管理、Prompt 改进记录 | 调整参数、查看改进历史 |
+
+### 3.3 核心交互流程
+
+```
+用户上传 PDF/DOCX
+       │
+       ▼
+┌─────────────────┐
+│  1. 文件解析     │  ← 调用 tender_parser.py
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  2. 规划 Agent   │  ← step_0_plan.py
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐     ┌─────────────────────────────────────┐
+│  3. 返回执行计划  │ ──► │  前端展示执行计划页面（可视化表格）     │
+└────────┬────────┘     │  用户确认/调整 DocType 匹配          │
+         │              │  处理缺口（通用填充/跳过/新建 Builder）│
+         │              └─────────────────────────────────────┘
+         ▼
+┌─────────────────┐
+│  4. 按标项并行   │  ← DAG 拓扑排序 + asyncio 并发
+│     执行生成     │     WebSocket 实时推送进度
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  5. 质量审核     │  ← bid_reviewer.py + vision_review.py
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  6. 打包输出     │  ← 生成 .zip（docx + quality_report）
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  7. 下载产物     │  ← 前端下载按钮
+└─────────────────┘
+```
+
+---
+
+## 四、后端 API 设计
+
+### 4.1 RESTful API
+
+```
+# 任务管理
+POST   /api/tasks                   创建任务（上传 PDF/DOCX）
+GET    /api/tasks                   任务列表（分页、状态筛选）
+GET    /api/tasks/{id}              任务详情（含执行计划、缺口、日志）
+POST   /api/tasks/{id}/confirm      确认执行计划，开始标书生成
+POST   /api/tasks/{id}/cancel       取消执行中的任务
+GET    /api/tasks/{id}/download     下载产物（.zip）
+DELETE /api/tasks/{id}              删除任务及产物
+GET    /api/tasks/{id}/logs         获取任务执行日志
+
+# 执行计划
+GET    /api/tasks/{id}/plan         获取执行计划详情
+PUT    /api/tasks/{id}/plan/gaps    更新缺口处理策略
+
+# 能力清单
+GET    /api/capabilities            系统能力清单（28 个 DocType）
+
+# 缺口管理
+GET    /api/gaps                    缺口列表（历史聚合）
+GET    /api/gaps/stats              缺口统计（按类型、按状态）
+POST   /api/gaps/{id}/scaffold      生成 Builder 脚手架
+
+# 素材库
+GET    /api/materials               素材库浏览（分页、类型筛选）
+GET    /api/materials/search        素材搜索（关键词、类型）
+GET    /api/materials/{id}          素材详情
+POST   /api/materials/upload        上传新素材
+
+# 质量报告
+GET    /api/tasks/{id}/quality      获取质量报告
+GET    /api/tasks/{id}/review       获取审核详情
+GET    /api/tasks/{id}/match-report 获取素材匹配报告
+
+# 配置管理
+GET    /api/config                  获取系统配置
+PUT    /api/config                  更新系统配置
+GET    /api/config/prompt-improvements  Prompt 改进记录
+```
+
+### 4.2 WebSocket 端点
+
+```
+WS     /ws/tasks/{task_id}          实时进度推送
+WS     /ws/tasks/{task_id}/logs     实时日志流
+```
+
+### 4.3 进度推送协议
+
+```json
+{
+  "type": "progress",
+  "task_id": "task_001",
+  "stage": "planning",
+  "stage_label": "正在分析招标文件结构...",
+  "percent": 45,
+  "current_item": "标项一",
+  "current_section": "三、服务团队",
+  "log": "已匹配 service_team Builder，正在提取人员数据...",
+  "timestamp": "2026-07-09T14:30:00"
+}
+```
+
+**stage 枚举值：**
+
+| stage | 说明 | 可取消 |
+|-------|------|--------|
+| `uploading` | 文件上传中 | ✓ |
+| `parsing` | 文件解析 | ✓ |
+| `planning` | 规划 Agent 执行中 | ✓ |
+| `awaiting_confirm` | 等待用户确认执行计划 | — |
+| `executing` | 标书生成中 | ✓ |
+| `reviewing` | 质量审核中 | ✓ |
+| `packaging` | 打包产物 | — |
+| `done` | 完成 | — |
+| `failed` | 失败 | — |
+
+### 4.4 任务状态机
+
+```
+                ┌──────┐
+                │ 创建  │
+                └──┬───┘
+                   │ 文件上传完成
+              ┌────▼────┐
+              │  解析中  │
+              └────┬────┘
+                   │ tender_parsed.json 生成
+              ┌────▼────┐
+              │  规划中  │
+              └────┬────┘
+                   │ execution_plan.json 就绪
+              ┌────▼────────┐
+              │  等待确认    │  ← 用户确认/调整计划
+              └────┬────────┘
+                   │ 用户点击「确认并开始生成」
+              ┌────▼────┐
+              │  执行中  │  ← WebSocket 实时推送
+              └────┬────┘
+                   │
+          ┌────────┼────────┐
+          ▼        ▼        ▼
+      ┌──────┐ ┌──────┐ ┌──────┐
+      │ 完成  │ │有缺口 │ │ 失败  │
+      └──────┘ └──────┘ └──────┘
+```
+
+---
+
+## 五、与现有管道的集成
+
+### 5.1 核心原则
+
+**不修改 bid-skill 任何一行代码。** 在 FastAPI 后端直接 import 管道模块：
+
+```python
+# backend/task_runner.py
+
+import sys
+sys.path.insert(0, "/path/to/bid-skill")
+
+from scripts.tender_parser import parse_tender
+from scripts.step_0_plan import generate_execution_plan
+from scripts.run_bid_pipeline import run_pipeline
+```
+
+### 5.2 任务执行器（MVP 版本）
+
+```python
+# backend/task_runner.py
+
+import asyncio
+from fastapi import BackgroundTasks
+from .progress import push_progress
+from .storage import get_task_dir
+
+async def execute_bid_task_mvp(task_id: str, file_path: str, config: dict):
+    """
+    MVP 版本：使用 BackgroundTasks 异步执行
+    适合单用户、单任务场景
+    """
+    task_dir = get_task_dir(task_id)
+
+    # 1. 文件解析
+    push_progress(task_id, stage="parsing", percent=5,
+                  label="正在解析招标文件...")
+    tender_json = parse_tender(file_path)
+    save_json(task_dir / "parsed" / "tender_parsed.json", tender_json)
+
+    # 2. 规划 Agent
+    push_progress(task_id, stage="planning", percent=15,
+                  label="规划 Agent 正在分析标书结构...")
+    plan = generate_execution_plan(tender_json, config)
+    save_json(task_dir / "plan" / "execution_plan.json", plan)
+
+    # 3. 等待用户确认（状态机控制）
+    push_progress(task_id, stage="awaiting_confirm", percent=25,
+                  label="请确认执行计划")
+    await wait_for_confirmation(task_id)
+
+    # 4. 执行生成
+    batches = topological_sort(plan["bid_items"])
+    total = sum(len(b) for b in batches)
+    completed = 0
+
+    for batch in batches:
+        # 同批次内并行执行
+        tasks = []
+        for item in batch:
+            completed += 1
+            push_progress(task_id, stage="executing",
+                          percent=25 + int(60 * completed / total),
+                          current_item=item["title"],
+                          label=f"正在生成 {item['title']}...")
+            tasks.append(run_pipeline_async(item, tender_json, config))
+
+        await asyncio.gather(*tasks)
+
+    # 5. 质量审核
+    push_progress(task_id, stage="reviewing", percent=88,
+                  label="正在质量审核...")
+    review_results = run_quality_review(task_id)
+
+    # 6. 打包
+    push_progress(task_id, stage="packaging", percent=95,
+                  label="正在打包产物...")
+    zip_path = package_output(task_id, review_results)
+
+    push_progress(task_id, stage="done", percent=100,
+                  label="生成完成！")
+    return {"task_id": task_id, "output_path": zip_path}
+```
+
+### 5.3 任务执行器（Celery 版本，可选）
+
+```python
+# backend/task_runner_celery.py
+
+from celery import Celery
+from .progress import push_progress_redis
+
+celery_app = Celery("bid_worker", broker="redis://localhost:6379/0")
+
+@celery_app.task(bind=True)
+def execute_bid_task_celery(self, task_id: str, file_path: str, config: dict):
+    """
+    Celery 版本：适合多 Worker、分布式场景
+    进度存储在 Redis，WebSocket 从 Redis 读取
+    """
+    # 实现逻辑与 MVP 版本相同
+    # 区别：push_progress 改为写入 Redis
+    pass
+```
+
+---
+
+## 六、项目目录结构
+
+```
+bid-skill-web/
+│
+├── frontend/                              # React 前端
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── TaskList.tsx               # 任务列表页（首页）
+│   │   │   ├── TaskCreate.tsx             # 新建任务页（上传文件）
+│   │   │   ├── TaskProgress.tsx           # 任务进度页（WebSocket 实时）
+│   │   │   ├── TaskConfirm.tsx            # 执行计划确认页（核心交互）
+│   │   │   ├── TaskDetail.tsx             # 任务详情页（产物、日志）
+│   │   │   ├── GapManager.tsx             # 缺口管理页
+│   │   │   ├── MaterialBrowser.tsx        # 素材库浏览页
+│   │   │   ├── QualityReport.tsx          # 质量报告页
+│   │   │   └── Settings.tsx               # 设置页
+│   │   ├── components/
+│   │   │   ├── ProgressTimeline.tsx       # 实时进度时间线
+│   │   │   ├── PlanTable.tsx              # 执行计划表格
+│   │   │   ├── GapRow.tsx                 # 缺口行操作按钮组
+│   │   │   ├── FileUpload.tsx             # 文件拖拽上传组件
+│   │   │   ├── StageBadge.tsx             # 任务状态标签
+│   │   │   └── QualityCard.tsx            # 质量报告卡片
+│   │   ├── hooks/
+│   │   │   ├── useWebSocket.ts            # WebSocket 连接与重连
+│   │   │   └── useTaskPolling.ts          # HTTP 轮询兜底
+│   │   ├── services/
+│   │   │   └── api.ts                     # Axios 封装
+│   │   ├── types/
+│   │   │   └── index.ts                   # TypeScript 类型定义
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── package.json
+│   ├── vite.config.ts
+│   └── tsconfig.json
+│
+├── backend/                               # FastAPI 后端
+│   ├── main.py                            # FastAPI 入口
+│   ├── config.py                          # 配置管理
+│   ├── database.py                        # SQLite 连接
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── tasks.py                       # 任务 CRUD API
+│   │   ├── plan.py                        # 执行计划 API
+│   │   ├── capabilities.py                # 能力清单 API
+│   │   ├── gaps.py                        # 缺口管理 API
+│   │   ├── materials.py                   # 素材库 API
+│   │   ├── quality.py                     # 质量报告 API
+│   │   ├── config_api.py                  # 配置管理 API
+│   │   └── ws.py                          # WebSocket 端点
+│   ├── services/
+│   │   ├── task_service.py                # 任务业务逻辑
+│   │   ├── pipeline_service.py            # 管道调用封装
+│   │   ├── material_service.py            # 素材库服务
+│   │   ├── quality_service.py             # 质量报告服务
+│   │   └── monitor_service.py             # 进度监控服务
+│   ├── models/
+│   │   ├── task.py                        # 任务模型
+│   │   └── schemas.py                     # Pydantic 模型
+│   ├── task_runner.py                     # 任务执行器（MVP）
+│   ├── task_runner_celery.py              # 任务执行器（Celery，可选）
+│   ├── progress.py                        # 进度管理器
+│   ├── storage.py                         # 文件存储
+│   └── requirements.txt
+│
+├── workspace/                             # 任务工作目录（运行时生成）
+│   ├── task_001/
+│   ├── task_002/
+│   └── ...
+│
+├── docker-compose.yml                     # Docker 部署（可选）
+├── start.bat                              # Windows 一键启动
+├── start.sh                               # Linux/Mac 一键启动
+└── README.md                              # 部署文档
+```
+
+---
+
+## 七、前端关键组件
+
+### 7.1 执行计划确认页（核心交互）
+
+```typescript
+// frontend/src/pages/TaskConfirm.tsx
+
+interface PlanItem {
+  item_id: string;
+  title: string;
+  sections: PlanSection[];
+}
+
+interface PlanSection {
+  section_id: string;
+  title: string;
+  matched_doc_type: string | null;
+  confidence: number;
+  action: 'use_existing_builder' | 'capability_gap';
+  fallback_mode: string | null;
+  reasoning: string;
+}
+
+const TaskConfirm: React.FC = () => {
+  const { taskId } = useParams();
+  const [plan, setPlan] = useState<PlanItem[]>([]);
+  const [gapActions, setGapActions] = useState<Record<string, string>>({});
+
+  const handleConfirm = async () => {
+    await api.confirmPlan(taskId, gapActions);
+    navigate(`/tasks/${taskId}/progress`);
+  };
+
+  return (
+    <PageContainer title="确认执行计划">
+      {plan.map(item => (
+        <Card title={item.title} key={item.item_id}>
+          <Table
+            dataSource={item.sections}
+            columns={[
+              { title: '章节', dataIndex: 'title' },
+              {
+                title: 'DocType',
+                dataIndex: 'matched_doc_type',
+                render: (val, record) =>
+                  record.action === 'capability_gap' ? (
+                    <Tag color="warning">⚠️ 无匹配 Builder</Tag>
+                  ) : (
+                    <Tag color="success">{val}</Tag>
+                  ),
+              },
+              {
+                title: '置信度',
+                dataIndex: 'confidence',
+                render: (val) => `${(val * 100).toFixed(0)}%`,
+              },
+              {
+                title: '操作',
+                render: (_, record) =>
+                  record.action === 'capability_gap' && (
+                    <Radio.Group
+                      onChange={e =>
+                        setGapActions(prev => ({
+                          ...prev,
+                          [record.section_id]: e.target.value,
+                        }))
+                      }
+                    >
+                      <Radio.Button value="fill">通用文本填充</Radio.Button>
+                      <Radio.Button value="skip">稍后处理</Radio.Button>
+                      <Radio.Button value="scaffold">新建 Builder</Radio.Button>
+                    </Radio.Group>
+                  ),
+              },
+            ]}
+          />
+        </Card>
+      ))}
+      <Space style={{ marginTop: 24 }}>
+        <Button type="primary" size="large" onClick={handleConfirm}>
+          确认并开始生成
+        </Button>
+        <Button size="large" onClick={() => navigate(-1)}>
+          返回修改
+        </Button>
+      </Space>
+    </PageContainer>
+  );
+};
+```
+
+### 7.2 WebSocket 进度 Hook
+
+```typescript
+// frontend/src/hooks/useWebSocket.ts
+
+interface ProgressData {
+  stage: string;
+  stage_label: string;
+  percent: number;
+  current_item?: string;
+  current_section?: string;
+  log: string;
+  timestamp: string;
+}
+
+export function useTaskProgress(taskId: string) {
+  const [progress, setProgress] = useState<ProgressData | null>(null);
+  const [connected, setConnected] = useState(false);
+
+  useEffect(() => {
+    let ws: WebSocket;
+    let reconnectTimer: number;
+    let pollTimer: number;
+
+    const connect = () => {
+      ws = new WebSocket(`ws://localhost:8000/ws/tasks/${taskId}`);
+
+      ws.onopen = () => {
+        setConnected(true);
+        clearTimeout(reconnectTimer);
+      };
+
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        setProgress(data);
+      };
+
+      ws.onclose = () => {
+        setConnected(false);
+        // 指数退避重连
+        reconnectTimer = window.setTimeout(connect, 3000);
+      };
+
+      ws.onerror = () => {
+        ws.close();
+      };
+    };
+
+    connect();
+
+    // HTTP 轮询兜底（每 3 秒）
+    const poll = async () => {
+      try {
+        const res = await api.getTask(taskId);
+        if (res.progress) {
+          setProgress(res.progress);
+        }
+      } catch {
+        // 忽略错误，等待 WebSocket 重连
+      }
+    };
+    pollTimer = window.setInterval(poll, 3000);
+
+    return () => {
+      ws?.close();
+      clearTimeout(reconnectTimer);
+      clearInterval(pollTimer);
+    };
+  }, [taskId]);
+
+  return { progress, connected };
+}
+```
+
+### 7.3 质量报告组件
+
+```typescript
+// frontend/src/components/QualityCard.tsx
+
+interface QualityReport {
+  overall_grade: 'A' | 'B' | 'C';
+  estimated_score: { min: number; max: number };
+  risk_items: RiskItem[];
+  human_action_required: ActionItem[];
+}
+
+const QualityCard: React.FC<{ report: QualityReport }> = ({ report }) => {
+  const gradeColor = { A: 'success', B: 'warning', C: 'error' };
+
+  return (
+    <Card title="质量报告">
+      <Row gutter={16}>
+        <Col span={8}>
+          <Statistic
+            title="综合评级"
+            value={report.overall_grade}
+            valueStyle={{ color: gradeColor[report.overall_grade] }}
+          />
+        </Col>
+        <Col span={8}>
+          <Statistic
+            title="预估得分"
+            value={`${report.estimated_score.min}~${report.estimated_score.max}`}
+          />
+        </Col>
+        <Col span={8}>
+          <Statistic
+            title="高风险项"
+            value={report.risk_items.filter(r => r.severity === 'high').length}
+            valueStyle={{ color: '#cf1322' }}
+          />
+        </Col>
+      </Row>
+      <Divider />
+      <Title level={5}>需人工处理</Title>
+      <List
+        dataSource={report.human_action_required}
+        renderItem={item => (
+          <List.Item>
+            <Tag color={item.priority === 'high' ? 'red' : 'orange'}>
+              {item.priority}
+            </Tag>
+            {item.action}
+          </List.Item>
+        )}
+      />
+    </Card>
+  );
+};
+```
+
+---
+
+## 八、关键设计决策
+
+### 8.1 为什么不做用户认证
+
+目标用户是同一家公司的投标专员，系统运行在内部局域网单机上。未来如需多用户，加一层简单的 API Key 或 Basic Auth 即可（FastAPI 内置支持）。
+
+### 8.2 为什么不用数据库存储任务
+
+任务量级小（日增不超过两位数），SQLite 完全够用，且零部署成本。产物文件直接存文件系统，按 `workspace/{task_id}/` 隔离。
+
+### 8.3 WebSocket 断线重连策略
+
+标书生成是 5~15 分钟的长任务，用户可能关闭浏览器标签页后再打开：
+
+- **进度存储**：MVP 阶段用内存字典，Celery 阶段用 Redis
+- **断线重连**：重连时从存储层拉取最新进度一次性补推
+- **兜底机制**：HTTP 轮询每 3 秒同步一次，确保极端网络下也能看到进度
+
+### 8.4 并行执行与速率限制
+
+- 同批次无依赖标项使用 `asyncio.gather` 并行调度
+- LLM API 调用通过 `asyncio.Semaphore` 控制最大并发数（默认 3）
+- `project.json` 中的 `max_parallel_items` 可在设置页调整
+
+### 8.5 Windows 环境兼容
+
+- Redis 替代方案：MVP 阶段用内存字典，或用 `fakeredis` 库模拟
+- 文件路径：使用 `pathlib.Path` 处理跨平台路径分隔符
+- 启动脚本：提供 `start.bat`（Windows）和 `start.sh`（Linux/Mac）
+
+---
+
+## 九、降低复杂度的取舍
+
+| 不做 | 原因 |
+|------|------|
+| 用户登录 / 权限系统 | 单机内部工具，日活个位数。未来加 API Key 即可 |
+| MySQL / PostgreSQL | 任务元数据百条级，SQLite 零运维，单文件备份 |
+| 对象存储（MinIO / S3） | 素材库和模板全在本地磁盘，引入网络存储增加延迟 |
+| 微服务拆分 | 单体 FastAPI 完全承载此并发量（同时生成任务 < 10） |
+| K8s / Docker Swarm | 目标客户是中小企业 Windows 单机，`python main.py` 即可启动 |
+| CI/CD 流水线 | MVP 阶段手动部署，成熟后再补 GitHub Actions |
+
+| 先做 | 后做（V2） |
+|------|------------|
+| BackgroundTasks 异步 | Celery + Redis 多 Worker |
+| 内存进度存储 | Redis 进度缓存 |
+| 单文件上传 | 批量上传 + 断点续传 |
+
+---
+
+## 十、实施路线图
+
+### 阶段一：MVP 快速验证（3 周）
+
+| 周次 | 内容 | 交付物 |
+|------|------|--------|
+| 第 1 周 | 后端骨架：FastAPI 项目搭建、任务 CRUD API、SQLite 模型、文件上传/下载 | 可调用的 REST API |
+| 第 2 周 | 核心流程：BackgroundTasks 异步执行、WebSocket 进度推送、任务状态机 | 端到端能跑通一个标书生成 |
+| 第 3 周 | 前端骨架：React + Vite + Ant Design、任务列表页、新建任务页、进度页 | 前端能创建任务并看到状态 |
+
+**MVP 交付物**：用户上传 PDF → 查看执行计划 → 确认生成 → 下载 docx
+
+### 阶段二：核心交互完善（2 周）
+
+| 周次 | 内容 | 交付物 |
+|------|------|--------|
+| 第 4 周 | 执行计划确认页、缺口行操作按钮、质量报告页 | "技术小白"能使用的 MVP |
+| 第 5 周 | 素材库浏览页、缺口管理页、设置页 | 完整功能闭环 |
+
+### 阶段三：增强功能（1 周）
+
+| 周次 | 内容 | 交付物 |
+|------|------|--------|
+| 第 6 周 | Celery + Redis 集成（可选）、端到端测试、部署文档、Docker Compose | 可交付给用户的完整版本 |
+
+---
+
+## 十一、部署方式
+
+### 11.1 开发环境（单机直接启动）
+
+```batch
+:: start.bat - Windows 一键启动
+
+@echo off
+echo 启动标书生成系统...
+
+:: 启动后端
+start "Backend" cmd /k "cd backend && pip install -r requirements.txt && uvicorn main:app --reload --port 8000"
+
+:: 启动前端
+start "Frontend" cmd /k "cd frontend && npm install && npm run dev"
+
+echo.
+echo 后端地址: http://localhost:8000
+echo 前端地址: http://localhost:5173
+echo.
+pause
+```
+
+### 11.2 生产环境（Docker Compose，可选）
+
+```yaml
+# docker-compose.yml
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ../bid-skill:/bid-skill
+      - ./workspace:/workspace
+
+  frontend:
+    build: ./frontend
+    command: npm run preview -- --port 3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+
+  # 可选：Celery + Redis（需要多 Worker 时启用）
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #
+  # worker:
+  #   build: ./backend
+  #   command: celery -A task_runner_celery worker --loglevel=info
+  #   volumes:
+  #     - ./backend:/app
+  #     - ../bid-skill:/bid-skill
+  #   depends_on:
+  #     - redis
+```
+
+### 11.3 访问方式
+
+```
+前端界面：http://localhost:5173（开发）或 http://localhost:3000（生产）
+后端 API：http://localhost:8000/docs（Swagger 文档）
+```
+
+---
+
+## 十二、一句话总结
+
+**React + FastAPI，后端直接 import 现有管道代码、不做重写。前端把 `execution_plan.json` 渲染成表格 + 按钮，让投标专员像填表单一样确认计划、点按钮生成、下载文件。MVP 3 周可交付，完整版 6 周可交付。**
+
+---
+
+## 附录：与原方案的改进点
+
+| 改进项 | 原方案 | 本方案 |
+|--------|--------|--------|
+| 功能模块 | 4 个 Tab | 6 个 Tab（+质量报告、+设置） |
+| 异步方案 | 必须 Celery + Redis | 渐进式：MVP 用 BackgroundTasks，需要时再引入 Celery |
+| Windows 兼容 | 未考虑 | 提供 start.bat、pathlib 路径处理 |
+| 质量报告 | 未包含 | 新增质量报告页面，查看评级、风险项 |
+| 配置管理 | 未包含 | 新增设置页面，调整参数、查看改进历史 |
+| 实施周期 | 6 周 | MVP 3 周 + 完整版 6 周（可提前交付） |

@@ -1,0 +1,74 @@
+# 系统文件
+.mimocode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+
+# 大型二进制文件（不适合版本控制）
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.mp3
+*.mp4
+*.avi
+*.mov
+*.zip
+*.rar
+*.7z
+
+# Python 相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv
+.env
+
+# IDE 文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*.
+
+# 日志文件
+*.log
+logs/
+
+# 临时转换文件
+temp_pdf_conversion/

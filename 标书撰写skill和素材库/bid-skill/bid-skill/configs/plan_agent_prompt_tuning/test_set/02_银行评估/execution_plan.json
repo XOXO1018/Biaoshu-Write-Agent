@@ -1,0 +1,245 @@
+{
+  "execution_plan": {
+    "bid_items": [
+      {
+        "item_id": "标项一",
+        "title": "商务技术文件",
+        "output_filename_prefix": "商务技术文件-标项一",
+        "sections": [
+          {
+            "section_id": "blk-cover",
+            "title": "投标文件封面",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "bid_cover",
+            "confidence": 0.98,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是投标文件封面，要求包含项目名称、招标编号、投标人名称、日期等基本信息，与 bid_cover 的 applicable_scenarios 完全吻合。"
+          },
+          {
+            "section_id": "blk-review-idx",
+            "title": "评审索引",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "review_index",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是评审索引表，帮助评标专家快速定位投标文件中各部分内容，与 review_index 的 applicable_scenarios 完全吻合。"
+          },
+          {
+            "section_id": "blk-bid-letter",
+            "title": "投标函",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "letter_of_bid",
+            "confidence": 0.98,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是投标函，需要声明投标报价总价、工期承诺等核心商务条款，与 letter_of_bid 的 applicable_scenarios 完全吻合。"
+          },
+          {
+            "section_id": "blk-auth",
+            "title": "法定代表人授权委托书",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "authorization_letter",
+            "confidence": 0.98,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是法定代表人授权委托书，授权他人代表公司签署投标文件，与 authorization_letter 的 applicable_scenarios 完全吻合。"
+          },
+          {
+            "section_id": "blk-commitment",
+            "title": "投标承诺函",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "commitment_letter",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是投标承诺函，承诺投标文件真实有效、遵守招标规则等，与 commitment_letter 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-integrity",
+            "title": "诚信承诺书",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "integrity_commitment",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是诚信承诺书，专门针对诚信问题（无围标串标、无行贿记录等），与 integrity_commitment 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-bond",
+            "title": "投标保证金退款账户",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "bid_bond_refund_account",
+            "confidence": 0.98,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是投标保证金退款账户信息，需要填写公司基本存款账户信息，与 bid_bond_refund_account 的 applicable_scenarios 完全吻合。"
+          },
+          {
+            "section_id": "blk-intro",
+            "title": "投标人基本情况",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "bidder_introduction",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是投标人基本情况介绍，需要介绍公司概况、发展历程、业务范围等，与 bidder_introduction 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-qual",
+            "title": "资质证书",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "qualification_certificate",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提供行业从业资质证书（如房地产估价机构备案证书），与 qualification_certificate 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-mgmt",
+            "title": "管理体系认证",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "management_certification",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提供管理体系认证证书（如ISO9001），与 management_certification 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-credit",
+            "title": "企业信用信息",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "enterprise_credit",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提供企业信用信息，包括信用中国截图、政府采购网截图等，与 enterprise_credit 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-finance",
+            "title": "近三年财务报告",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "financial_report",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提供近三年经审计的财务报告，与 financial_report 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-experience",
+            "title": "从业年限",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "years_of_experience",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求证明公司从业年限，通常通过营业执照成立日期来证明，与 years_of_experience 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-perf",
+            "title": "类似业绩",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "performance_cases",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提供类似项目业绩证明，包括项目名称、合同金额等，与 performance_cases 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-team",
+            "title": "服务团队",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "service_team",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提供拟派项目团队人员信息，包括项目负责人、技术负责人等，与 service_team 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-plan",
+            "title": "评估服务方案",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "service_plan",
+            "confidence": 0.92,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求编制详细的评估服务方案，包括评估流程、质量控制、时效保障等，属于通用服务方案，与 service_plan 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-consulting",
+            "title": "咨询服务方案",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "consulting_service",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求提交咨询服务方案，说明咨询方法论、工作流程等，与 consulting_service 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-local",
+            "title": "本地化服务",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "local_service",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求说明本地化服务能力，包括本地团队配置、响应时间承诺等，与 local_service 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-confidential",
+            "title": "保密措施",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "confidentiality_measures",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求说明保密措施，包括数据保护、信息安全体系等，与 confidentiality_measures 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-tech-resp",
+            "title": "技术条款响应表",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "tech_deviation_table",
+            "confidence": 0.92,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求对技术条款逐条响应，标注是否偏离，与 tech_deviation_table 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-biz-resp",
+            "title": "商务条款响应表",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "requirement_response_table",
+            "confidence": 0.9,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节要求对合同主要条款（付款方式、违约责任等）逐条响应，属于商务类条款响应，与 requirement_response_table 的 applicable_scenarios 高度吻合。"
+          },
+          {
+            "section_id": "blk-summary",
+            "title": "报价汇总表",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "bid_summary_table",
+            "confidence": 0.98,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是投标报价汇总表，汇总各分项报价，与 bid_summary_table 的 applicable_scenarios 完全吻合。"
+          },
+          {
+            "section_id": "blk-price",
+            "title": "详细报价明细",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "pricing_table",
+            "confidence": 0.98,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "该章节是详细报价明细表，列出每项服务的详细报价，与 pricing_table 的 applicable_scenarios 完全吻合。"
+          }
+        ],
+        "depends_on": []
+      }
+    ],
+    "capability_gaps": []
+  }
+}

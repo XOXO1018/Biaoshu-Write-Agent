@@ -1,0 +1,84 @@
+{
+  "_comment": "测试 fixture #2：银行房地产评估服务 — 中等难度，测试 qualification_certificate vs management_certification 区分、service_team vs consulting_service 边界",
+  "project_info": {
+    "project_name": "XX银行2026年度房地产抵押物评估服务入围采购",
+    "bid_no": "TEST-2026-B001",
+    "purchaser": "XX银行股份有限公司",
+    "deadline": "2026-08-20 14:00:00",
+    "budget": 0
+  },
+  "chapters": [
+    {
+      "chapter_no": "第一章",
+      "title": "招标公告",
+      "sections": [
+        {"section_id": "sec-1-1", "title": "项目概况", "paragraphs": [{"text": "本项目为XX银行房地产抵押物评估服务入围采购，服务期3年，拟入围5家评估机构"}]},
+        {"section_id": "sec-1-2", "title": "投标人资格条件", "paragraphs": [{"text": "投标人须持有房地产估价机构备案证书（一级）；须具有ISO9001质量管理体系认证证书；近三年无重大违法违规记录"}]},
+        {"section_id": "sec-1-3", "title": "投标担保要求", "paragraphs": [{"text": "投标保证金：人民币壹拾万元整。未中标投标人的保证金在中标通知书发出后5个工作日内退还"}]}
+      ]
+    },
+    {
+      "chapter_no": "第二章",
+      "title": "投标人须知",
+      "sections": [
+        {"section_id": "sec-2-1", "title": "投标文件编制要求", "paragraphs": [{"text": "投标文件须包含：投标函、法定代表人授权书、投标承诺函、企业基本情况、资质证明、管理体系认证、财务报告、类似业绩、项目团队等"}]},
+        {"section_id": "sec-2-2", "title": "信用要求", "paragraphs": [{"text": "投标人不得被列入'信用中国'网站失信被执行人名单。投标文件中须附信用中国和中国政府采购网查询截图"}]},
+        {"section_id": "sec-2-3", "title": "财务要求", "paragraphs": [{"text": "投标人须提供近三年（2023-2025年）经审计的财务报告，要求连续三年净利润为正"}]}
+      ]
+    },
+    {
+      "chapter_no": "第三章",
+      "title": "评标办法",
+      "sections": [
+        {"section_id": "sec-3-1", "title": "综合评分标准", "paragraphs": [{"text": "采用综合评分法，总分100分。其中：价格分20分、技术分50分、商务分30分"}]},
+        {"section_id": "sec-3-2", "title": "技术评分细项", "paragraphs": [{"text": "评估方法及咨询方案（20分）、项目团队配置（15分）、本地化服务能力（10分）、保密和数据安全措施（5分）"}]},
+        {"section_id": "sec-3-3", "title": "商务评分细项", "paragraphs": [{"text": "类似业绩（15分）：每提供一个银行类房地产评估业绩得3分，满分15分。企业资质（10分）：一级资质5分，每增加一项ISO认证加2.5分。从业年限（5分）：成立满3年得3分，每增加1年加0.5分"}]}
+      ]
+    },
+    {
+      "chapter_no": "第四章",
+      "title": "技术（服务）需求",
+      "sections": [
+        {"section_id": "sec-4-1", "title": "评估服务总体要求", "paragraphs": [{"text": "投标人须针对本项目的评估需求，编制详细的评估服务方案，包括评估流程、质量控制、时效保障等"}]},
+        {"section_id": "sec-4-2", "title": "咨询服务能力", "paragraphs": [{"text": "投标人须具备向银行提供抵押物价值咨询及风险评估的服务能力，须提交咨询服务方案"}]},
+        {"section_id": "sec-4-3", "title": "技术需求逐条响应", "paragraphs": [{"text": "投标人须对以下技术条款逐条响应：评估报告出具时限（抵押评估3个工作日、处置评估5个工作日）、评估差错率（≤1%）、现场勘查覆盖率（100%）、数据安全保护措施"}]}
+      ]
+    },
+    {
+      "chapter_no": "第五章",
+      "title": "响应表",
+      "sections": [
+        {"section_id": "sec-5-1", "title": "技术条款响应表", "paragraphs": [{"text": "投标人须对第四章所有技术条款逐条响应，标注是否偏离。偏离需说明原因和替代方案"}]},
+        {"section_id": "sec-5-2", "title": "商务条款响应表", "paragraphs": [{"text": "投标人须对合同主要条款逐条响应，包括但不限于付款方式、违约责任、保密条款等"}]}
+      ]
+    }
+  ],
+  "template_blocks": [
+    {"block_id": "blk-cover", "title": "投标文件封面"},
+    {"block_id": "blk-review-idx", "title": "评审索引"},
+    {"block_id": "blk-bid-letter", "title": "投标函"},
+    {"block_id": "blk-auth", "title": "法定代表人授权委托书"},
+    {"block_id": "blk-commitment", "title": "投标承诺函"},
+    {"block_id": "blk-integrity", "title": "诚信承诺书"},
+    {"block_id": "blk-bond", "title": "投标保证金退款账户"},
+    {"block_id": "blk-intro", "title": "投标人基本情况"},
+    {"block_id": "blk-qual", "title": "资质证书"},
+    {"block_id": "blk-mgmt", "title": "管理体系认证"},
+    {"block_id": "blk-credit", "title": "企业信用信息"},
+    {"block_id": "blk-finance", "title": "近三年财务报告"},
+    {"block_id": "blk-experience", "title": "从业年限"},
+    {"block_id": "blk-perf", "title": "类似业绩"},
+    {"block_id": "blk-team", "title": "服务团队"},
+    {"block_id": "blk-plan", "title": "评估服务方案"},
+    {"block_id": "blk-consulting", "title": "咨询服务方案"},
+    {"block_id": "blk-local", "title": "本地化服务"},
+    {"block_id": "blk-confidential", "title": "保密措施"},
+    {"block_id": "blk-tech-resp", "title": "技术条款响应表"},
+    {"block_id": "blk-biz-resp", "title": "商务条款响应表"},
+    {"block_id": "blk-summary", "title": "报价汇总表"},
+    {"block_id": "blk-price", "title": "详细报价明细"}
+  ],
+  "template_paragraphs": [],
+  "template_tables": [],
+  "section_ranges": {"sections": []}
+}

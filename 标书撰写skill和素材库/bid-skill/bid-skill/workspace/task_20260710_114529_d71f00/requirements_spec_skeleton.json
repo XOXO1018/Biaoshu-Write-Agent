@@ -1,0 +1,84 @@
+{
+  "parse_run_id": "dcda0c26bd75_20260710114531",
+  "project_info": {
+    "name": "",
+    "bid_no": "",
+    "deadline": "",
+    "purchaser": "",
+    "budget": "",
+    "packages": []
+  },
+  "qualification_requirements": [
+    {
+      "id": "Q1",
+      "requirement": "【待填写】",
+      "source": "",
+      "source_text_exact": "",
+      "evidence_needed": "",
+      "scoring_related": false,
+      "scoring_note": ""
+    }
+  ],
+  "scoring_matrix": [
+    {
+      "id": "S1",
+      "category": "技术评分 / 商务评分 / 价格评分",
+      "item": "【待填写】",
+      "max_score": 0,
+      "rule": "",
+      "required_evidence": "",
+      "related_section": "",
+      "time_constraint": "",
+      "quantity_constraint": ""
+    }
+  ],
+  "invalid_bid_conditions": [
+    {
+      "id": "R1",
+      "condition": "【待填写】",
+      "severity": "fatal",
+      "source": "",
+      "source_text_exact": "",
+      "our_action": "needs_check"
+    }
+  ],
+  "format_requirements": {
+    "paper_size": "A4",
+    "binding": "",
+    "copies": "",
+    "seal_requirement": "",
+    "font": "",
+    "other": []
+  },
+  "section_requirements": [
+    {
+      "section_id": "section-306",
+      "title": "2.2.5响应保证金：本项目不收取响应保证金。",
+      "type": "evidence_attach",
+      "doc_type": "attachment_placeholder",
+      "requirements": [],
+      "scoring_link": [],
+      "evidence_list": []
+    },
+    {
+      "section_id": "section-512",
+      "title": "4.3本项目的附件及图纸详见供应商须知前附表。",
+      "type": "evidence_attach",
+      "doc_type": "attachment_placeholder",
+      "requirements": [],
+      "scoring_link": [],
+      "evidence_list": []
+    },
+    {
+      "section_id": "section-516",
+      "title": "5.2本征集文件是根据国家有关法律及有关政策、法规和参照国际惯例编制，解释权属采购代理机构。",
+      "type": "evidence_attach",
+      "doc_type": "",
+      "requirements": [],
+      "scoring_link": [],
+      "evidence_list": []
+    }
+  ],
+  "cross_references_resolved": [],
+  "ambiguities": []
+}

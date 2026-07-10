@@ -1,0 +1,790 @@
+###二、升级目标
+
+将系统从 **"针对房地产标书的硬编码流水线"** 升级为 **"通用标书自动生成 Agent + 自迭代自学习闭环"**。
+
+核心原则：
+
+> 不要让LLM定义系统能做什么，而是让LLM在系统能力边界内做最优匹配，同时把能力缺口显式暴露出来。
+
+###三、新架构
+
+新架构：三层 Agent 协作
+
+```
+┌──────────────────────────┐
+│  规划 Agent（Plan Agent）  │  一次性调用，产出执行计划
+│  输入：tender_parsed.json │
+│       + capability_manifest.json
+│  输出：execution_plan.json│
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐
+│  需求 Agent       │→  │  撰写 Agent       │→  │  管道 Agent       │
+│  (Claude阶段)     │   │  (Claude阶段)     │   │  (Python阶段)     │
+│  per 标项文件      │   │  per 标项文件      │   │  per 标项文件      │
+└──────────────────┘   └──────────────────┘   └──────────────────┘
+         ↑ 无依赖标项可并行执行 ↑
+```
+
+---
+## 四、分步实施计划
+
+### 阶段 A：能力清单化
+#### A.1 新增 `configs/capability_manifest.json`
+
+为每个 DocType/Builder 生成结构化能力描述。文件格式：
+
+```json
+{
+  "version": "1.0",
+  "doc_types": [
+    {
+      "doc_type": "service_team",
+      "display_name": "服务团队",
+      "description": "填写项目团队人员信息表格，包括姓名、职务、资格证书、社保证明等",
+      "category": "core_content",
+      "requires": ["team_roster_data", "personnel_cert_images", "social_security_images"],
+      "applicable_scenarios": [
+        "招标文件要求提供拟派项目团队人员名单",
+        "需要附人员资质证书及社保证明材料"
+      ],
+      "not_applicable_scenarios": [
+        "仅要求提供项目经理一人信息（此时应考虑简化版）"
+      ],
+      "input_schema_ref": "service_team_schema",
+      "output_format": "表格填充 + 证书图片附件",
+      "limitations": [
+        "不支持动态行数超过模板行数（已通过row_extend解决）",
+        "人员头像照片当前不支持"
+      ]
+    }
+  ],
+  "categories": {
+    "cover_letters": "封面与函件类",
+    "basic_qualifications": "基础资质类",
+    "core_content": "核心内容类",
+    "deviation_tables": "偏离表类",
+    "pricing": "报价类",
+    "other": "其他"
+  }
+}
+```
+
+**任务**：
+- [ ] 在 `app/generation/` 下新建 `capability_manifest.py`，读取 `doc_type_registry.py` 的 `_ROUTES`，结合每个 Builder 类的 docstring 和关键方法签名，自动生成 `capability_manifest.json` 骨架
+- [ ] 人工补充每个 DocType 的 `description`、`applicable_scenarios`、`not_applicable_scenarios`、`limitations` 字段
+- [ ] 在 `scripts/` 下新增 `generate_capability_manifest.py`，一键执行生成
+- [ ] 运行现有管道，验证无回归
+
+#### A.2 验证标准
+
+```
+python scripts/generate_capability_manifest.py
+# 输出 configs/capability_manifest.json
+# 28个 doc_type 条目齐全
+# 每个条目的 description 非空
+```
+
+---
+### 阶段 B：引入规划 Agent
+
+#### B.1 新增 `scripts/step_0_plan.py`
+
+这是本次升级最重要的新文件。职责：
+
+1. 读取 `tender_parsed.json`（招标文件解析结果）和 `configs/capability_manifest.json`（系统能力清单）
+2. 调用 LLM（推荐使用当前 N1 节点的 qwen-plus 或更强的 qwen-max），执行以下 Prompt：
+
+```
+你是一个标书自动生成系统的规划器。
+
+## 系统能力清单
+{capability_manifest.json 的内容}
+
+## 招标文件结构
+{tender_parsed.json 中提取的章节树、章节标题、关键段落}
+
+## 任务
+1. 识别招标文件要求提交哪些标项文件（如"商务技术文件-标项一"、"价格文件"等）
+2. 对每个标项文件的每个章节，匹配系统已有 DocType。匹规则：
+   - 章节要求与某个 DocType 的 applicable_scenarios 语义一致 → use_existing_builder，填写 matched_doc_type
+   - 章节要求与某个 DocType 的 applicable_scenarios 部分匹配 → use_existing_builder，填写 matched_doc_type，confidence < 0.8
+   - 章节要求与任何 DocType 都不匹配 → 填写 action="capability_gap"，给出 fallback 建议
+3. 声明标项文件之间的依赖关系
+
+## 输出格式
+严格按以下 JSON Schema 输出：
+{
+  "execution_plan": {
+    "bid_items": [
+      {
+        "item_id": "标项一",
+        "title": "商务技术文件",
+        "output_filename_prefix": "商务技术文件-标项一",
+        "sections": [
+          {
+            "section_id": "从tender中提取",
+            "title": "章节标题",
+            "chapter_source": "第X章",
+            "matched_doc_type": "service_team 或 null",
+            "confidence": 0.92,
+            "action": "use_existing_builder 或 capability_gap",
+            "fallback_mode": "content_compose 或 skip 或 manual_required",
+            "reasoning": "匹配理由（一句话）"
+          }
+        ],
+        "depends_on": []
+      }
+    ],
+    "capability_gaps": [
+      {
+        "inferred_name": "doc_type名称建议",
+        "section_source": "来自哪个章节",
+        "description": "该章节要求什么",
+        "suggested_action": "new_builder_needed 或 extend_existing_builder"
+      }
+    ]
+  }
+}
+```
+
+3. 将 LLM 返回的 JSON 写入 `execution_plan.json`
+4. 同时生成一份人类可读的 `execution_plan_report.md`（Markdown表格，展示每个标项文件→章节→DocType的映射关系，Gap用⭐标记）
+
+#### B.2 修改 `scripts/run_bid_pipeline.py`
+
+在管道入口处插入规划步骤：
+
+```python
+# 新增：在现有步骤7之前
+def step_0_execute_plan(execution_plan_path, tender_parsed_path, config):
+    """读取 execution_plan.json，为每个标项文件启动管道"""
+    with open(execution_plan_path) as f:
+        plan = json.load(f)
+    
+    results = []
+    # 拓扑排序，按依赖关系 + 并行组执行
+    for batch in topological_batches(plan["bid_items"]):
+        # 同批次内并行
+        batch_results = run_parallel(batch, config)
+        results.extend(batch_results)
+    
+    return results
+```
+
+**关键实现细节**：
+- 不改变现有 Builder/Writer 的逻辑，仅改变"谁调用它们以及调用顺序"
+- 无依赖标项可并行（Python `concurrent.futures` 或 `asyncio`）
+- 有依赖标项串行，后一个使用前一个的输出产物作为输入
+
+#### B.3 向后兼容
+
+- 如果 `execution_plan.json` 不存在 → 走旧流程（`requirements_spec.json`），系统行为不变
+- 如果 `execution_plan.json` 存在，优先走新流程
+- 新流程的 `execution_plan.json` 中每个 section 的格式与旧 `requirements_spec.json` 中的 `section_requirements` 兼容
+
+#### B.4 验证标准
+
+```
+# 使用房地产标书测试（已知路径）
+python scripts/step_0_plan.py --tender tender_parsed.json
+# 输出 execution_plan.json
+# 验证：所有已知章节的 doc_type 匹配正确率 ≥ 90%
+# 验证：capability_gaps 不为空时，报告中有明确标记
+# 回归测试：旧流程仍可正常执行
+```
+
+---
+### 阶段 C：自迭代自学习闭环（4周，分三个闭环独立实施）
+
+#### 闭环一：Prompt 自优化（最快见效，1周）
+
+**机制**：每次运行后的 `quality_report.json` 缺陷 → 自动归类 → 回写到 Prompt 模板
+
+**实施步骤**：
+
+- [ ] 在 `app/contracts/schemas/` 下新增 `quality_feedback.schema.json`
+- [ ] 新增 `scripts/feedback_collector.py`：
+  ```python
+  # 读取 quality_report.json
+  # 提取缺陷列表，按类型归类：
+  #   - "排版错误" → 更新对应 Builder 的 format 提示
+  #   - "漏填" → 更新 requirements_spec 提取规则
+  #   - "错填" → 更新 content_overrides 撰写提示
+  #   - "格式不符" → 更新 format_spec.json 规则
+  # 写入 configs/prompt_improvements/ 目录
+  ```
+- [ ] 修改 Builder 基类，支持 `get_improved_prompt()` 方法，读取 `prompt_improvements/` 下的最新改进
+- [ ] 在 SKILL.md 对应步骤的 Prompt 末尾追加"历史改进提示"段落
+
+**文件结构**：
+```
+configs/prompt_improvements/
+├── service_team_fill_prompt_v2.txt      # 服务团队填表提示改进
+├── requirement_extraction_prompt_v3.txt # 需求提取改进
+├── content_compose_prompt_v2.txt        # 文字撰写改进
+└── improvement_history.jsonl            # 改进记录（时间、触发缺陷、改进内容、效果）
+```
+
+#### 闭环二：DocType 能力自注册（2周）
+
+**机制**：`capability_gaps` 积累 → 触发新 Builder 脚手架生成
+
+**实施步骤**：
+
+- [ ] 新增 `scripts/gap_tracker.py`：
+  ```python
+  # 每次运行后读取 execution_plan.json 的 capability_gaps
+  # 写入 configs/capability_gaps.jsonl（按 inferred_name 聚合）
+  # 同一 gap 出现 ≥ 3 次 → 标记为 "ready_for_development"
+  ```
+- [ ] 新增 `scripts/generate_builder_scaffold.py`：
+  ```python
+  # 读取 ready_for_development 的 gap
+  # 基于现有 Builder 模板生成脚手架：
+  #   - app/generation/builders/{new_name}_builder.py
+  #   - 对应的 test 文件
+  #   - 在 doc_type_registry.py 中预留注册位
+  ```
+
+**脚手架模板示例**：
+```python
+# 自动生成：app/generation/builders/{doc_type}_builder.py
+from app.generation.builders.base_builder import BaseBuilder
+
+class {ClassName}Builder(BaseBuilder):
+    """自动生成的 Builder 脚手架
+    
+    Gap来源：{gap_description}
+    出现次数：{count}
+    创建时间：{timestamp}
+    """
+
+    def build(self, materials, requirements, template_blocks, config):
+        # TODO: 实现渲染逻辑
+        # 参考 builder_reference.md 中的 Builder 开发指南
+        raise NotImplementedError("需要人工实现")
+```
+
+- [ ] 新增 `configs/gap_resolution_log.jsonl`：记录每个 gap 的处理状态（待开发/开发中/已上线/拒绝）
+
+#### 闭环三：素材匹配经验沉淀（1周）
+
+**机制**：成功的匹配 → 正向经验，失败的匹配 → 负向经验，回写到 `material_matching_rules.md`
+
+**实施步骤**：
+
+- [ ] 修改步骤4（素材匹配）的 Prompt，在结束时显式输出匹配决策理由：
+  ```json
+  {
+    "match_decisions": [
+      {
+        "section_id": "section-xxx",
+        "material_type": "资质证书",
+        "selected_path": "D:/素材库/07_资质证书/房地产估价/证书1.png",
+        "decision_reason": "招标要求一级房地产估价资质，当前证书为一级且有效期覆盖投标截止日",
+        "alternatives_considered": ["证书2.png（二级，不符合）"]
+      }
+    ]
+  }
+  ```
+- [ ] 新增 `scripts/match_experience_collector.py`：
+  ```python
+  # 结合 match_decisions + quality_report.json 的审核结果
+  # 审核通过 → "正向经验"
+  # 审核打回 → "负向经验"
+  # 写入 configs/match_experience.jsonl
+  ```
+- [ ] 新增 `scripts/generate_match_rules_update.py`：
+  ```python
+  # 读取 match_experience.jsonl
+  # 自动生成 material_matching_rules.md 的补充规则草案
+  # 人工 review 后合入
+  ```
+
+---
+### 阶段 D：并行执行引擎（2周，提升吞吐量）
+
+#### D.1 DAG 调度
+
+在 `execution_plan.json` 中已有 `depends_on` 字段，实现拓扑排序调度：
+
+```python
+# scripts/parallel_executor.py
+
+import asyncio
+from collections import deque
+
+async def execute_bid_items(plan: dict, config: dict):
+    """按 DAG 拓扑排序并行执行标项文件"""
+    
+    # 构建依赖图
+    completed = set()
+    in_progress = {}
+    all_items = {item["item_id"]: item for item in plan["bid_items"]}
+    
+    async def execute_item(item):
+        # 等待依赖完成
+        for dep_id in item.get("depends_on", []):
+            while dep_id not in completed:
+                await asyncio.sleep(0.5)
+        
+        # 执行该标项的完整流程（步骤2-12）
+        result = await run_pipeline_for_item(item, config)
+        completed.add(item["item_id"])
+        return result
+    
+    # 找出第一批可执行项（无依赖）
+    ready = [item for item in plan["bid_items"] if not item.get("depends_on")]
+    
+    # 并发执行
+    tasks = [asyncio.create_task(execute_item(item)) for item in ready]
+    results = await asyncio.gather(*tasks)
+    
+    return results
+```
+
+#### D.2 资源控制
+
+- 最大并行度通过 `configs/project.json` 的 `max_parallel_items` 控制，默认 3
+- LLM API 调用需做速率限制（避免触发 QPS 上限）
+- Python 管道阶段 IO 密集型，天然适合并行
+
+---
+
+## 五、新增文件一览
+
+实施完成后，项目新增以下文件：
+
+```
+bid-skill/
+├── configs/
+│   ├── capability_manifest.json          # 新增：系统能力清单
+│   ├── capability_gaps.jsonl             # 新增：能力缺口追踪
+│   ├── gap_resolution_log.jsonl          # 新增：缺口处理日志
+│   ├── match_experience.jsonl            # 新增：素材匹配经验
+│   ├── prompt_improvements/              # 新增：Prompt改进记录
+│   │   ├── improvement_history.jsonl
+│   │   └── *.txt
+│   ├── plan_agent_prompt_tuning/         # 新增：Prompt调优记录
+│   │   ├── test_set/                     # 测试集招标文件
+│   │   ├── ground_truth/                 # 人工标注的正确匹配
+│   │   ├── evaluation_runs/              # 每次调优的评估结果
+│   │   └── prompt_versions/              # Prompt版本管理
+│   ├── review_queue/                     # 新增：人工Review队列
+│   │   ├── prompt_improvements/          # Prompt改进建议
+│   │   ├── builder_scaffolds/            # Builder脚手架
+│   │   ├── match_rules/                  # 素材匹配规则
+│   │   └── review_history.jsonl          # 审核历史记录
+│   └── execution_logs/                   # 新增：执行日志
+│       ├── {execution_id}/               # 每次执行的唯一ID
+│       │   ├── execution_plan.json       # 执行计划快照
+│       │   ├── status.json               # 实时状态
+│       │   ├── metrics.json              # 执行指标
+│       │   └── item_logs/                # 每个标项文件的日志
+│       └── execution_history.jsonl       # 历史执行记录
+├── scripts/
+│   ├── step_0_plan.py                    # 新增：规划Agent
+│   ├── generate_capability_manifest.py   # 新增：能力清单生成
+│   ├── feedback_collector.py            # 新增：缺陷收集
+│   ├── gap_tracker.py                   # 新增：缺口追踪
+│   ├── generate_builder_scaffold.py     # 新增：Builder脚手架生成
+│   ├── match_experience_collector.py    # 新增：匹配经验收集
+│   ├── generate_match_rules_update.py   # 新增：匹配规则更新
+│   ├── parallel_executor.py             # 新增：并行执行引擎
+│   ├── evaluate_plan_agent.py           # 新增：Plan Agent评估
+│   ├── review_queue_manager.py          # 新增：Review队列管理
+│   ├── batch_review.py                  # 新增：批量审核工具
+│   └── execution_monitor.py             # 新增：执行监控服务
+├── app/
+│   ├── generation/
+│   │   └── capability_manifest.py       # 新增：能力清单模块
+│   └── contracts/
+│       └── schemas/
+│           └── quality_feedback.schema.json  # 新增：反馈Schema
+├── tests/
+│   └── test_plan_agent_prompt.py        # 新增：Prompt调优回归测试
+├── docs/
+│   └── review_guide.md                  # 新增：人工审核指南
+└── execution_plan.json                   # 运行时产物（每次运行生成）
+```
+
+---
+## 六、风险控制
+
+### 6.1 渐进式上线
+
+| 阶段 | 上线方式 | 回滚方式 |
+|------|---------|---------|
+| A | 纯新增文件，不影响现有流程 | 删除新增文件即可 |
+| B | execution_plan.json 不存在时走旧流程 | 删除 execution_plan.json |
+| B.5 | Prompt 调优独立于主流程，可随时暂停 | 停止调优，保留当前 Prompt 版本 |
+| C | 每个闭环独立开关，通过 project.json 控制 | 关闭对应开关 |
+| C.4 | Review 队列可随时暂停，不影响自动收集 | 暂停 Review，保留已收集条目 |
+| D | 通过 max_parallel_items=1 回退到串行 | 设置 max_parallel_items=1 |
+| D.3 | 监控面板独立服务，可随时停止 | 停止监控服务，不影响执行 |
+
+### 6.2 project.json 扩展
+
+```json
+{
+  "disclosure_mode": "conservative_none",
+  "skip_shareholder_expansion": "true",
+  "experience_type": "房产土地",
+  "upgrade": {
+    "plan_agent_enabled": true,
+    "parallel_execution_enabled": false,
+    "max_parallel_items": 3,
+    "self_learning": {
+      "prompt_optimization_enabled": false,
+      "capability_auto_register_enabled": false,
+      "match_experience_enabled": false
+    }
+  }
+}
+```
+
+### 6.3 验证策略
+
+- **阶段 A**：运行现有房地产标书案例，验证 capability_manifest.json 正确生成
+- **阶段 B**：用房地产标书测试，验证规划 Agent 的 DocType 匹配准确率 ≥ 90%，旧流程回归测试通过
+- **阶段 C**：手动注入缺陷，验证反馈收集→回写链条完整；模拟 gap 积累，验证脚手架生成
+- **阶段 D**：构造多标项标书，验证并行输出正确，对比串行输出结果一致
+
+---
+
+## 七、Prompt 工程规范（所有新增 LLM 调用必须遵守）
+
+### 7.1 规划 Agent Prompt 设计要点
+
+1. **先给能力清单再给标书**：让 LLM 先建立"我能做什么"的心智模型，再去看标书需求
+2. **强制输出 gap**：Prompt 中必须要求"在所有已知 DocType 都无法匹配时，必须在 capability_gaps 中记录"
+3. **confidence 量化**：要求 LLM 对每次匹配给出 0-1 置信度，低于 0.7 的匹配触发人工 review 标记
+4. **禁止自由发挥 DocType**：Prompt 中明确"matched_doc_type 必须是 capability_manifest.json 中存在的值，或为 null"
+
+### 7.2 Prompt 自优化的增量策略
+
+- 不使用"完全重写 Prompt"，而是在原 Prompt 末尾追加 `## 历史改进提示` 段落
+- 每条改进提示格式：`[日期] 问题：XXX → 改进：YYY（来源：quality_report_id=ZZZ）`
+- 最多追加 20 条历史提示，超出时按"效果评分"保留 top 20
+
+### 7.3 Prompt 调优规范（阶段 B.5 补充）
+
+**调优原则**：
+
+1. **数据驱动**：每次 Prompt 修改必须有测试数据支撑，禁止凭感觉调优
+2. **版本管理**：每个 Prompt 版本必须保存，支持回滚
+3. **渐进式改进**：每次只改一个变量，避免多因素混淆
+4. **稳定性优先**：准确率提升必须伴随稳定性验证（连续 3 次波动 ≤ 3%）
+
+**调优流程**：
+
+```
+1. 建立测试集：5-10 个不同行业招标文件
+2. 人工标注 ground truth：每个章节的正确 DocType 匹配
+3. 基线测试：当前 Prompt 版本的准确率
+4. 修改 Prompt：每次只改一个变量（措辞/示例/约束）
+5. 回归测试：跑完整测试集，统计准确率
+6. 分析错误：人工审核低 confidence 匹配
+7. 迭代改进：重复 4-6 直到准确率 ≥ 90%
+8. 稳定性验证：连续 3 次测试，波动 ≤ 3%
+9. 版本发布：保存 Prompt 版本，更新调优历史
+```
+
+**Prompt 版本管理**：
+
+```json
+{
+  "version": "v2.1",
+  "timestamp": "2026-07-09T10:00:00Z",
+  "accuracy": 0.92,
+  "stability": 0.02,
+  "changes": [
+    "增加示例：服务团队匹配场景",
+    "修改约束：confidence 阈值从 0.5 调整为 0.7"
+  ],
+  "test_set_size": 8,
+  "evaluation_runs": 3
+}
+```
+
+---
+
+## 八、实施优先级总结
+
+```
+P0（必须做，解锁后续一切）
+├── A.1 生成 capability_manifest.json
+├── A.2 为每个 Builder 补充能力描述
+└── B.5 Prompt 调优周期（与阶段 B 同步）
+
+P1（核心升级）
+├── B.1 实现 step_0_plan.py
+├── B.2 修改 run_bid_pipeline.py 支持 execution_plan
+├── B.3 向后兼容保证
+└── evaluate_plan_agent.py 自动化评估
+
+P2（自学习闭环）
+├── C.1 Prompt 自优化闭环
+├── C.2 DocType 能力自注册
+├── C.3 素材匹配经验沉淀
+└── C.4 Review 队列管理（与阶段 C 同步）
+
+P3（性能提升）
+├── D 并行执行引擎
+└── D.3 执行监控服务（与阶段 D 同步）
+```
+
+---
+
+## 九、补充建议
+
+### 9.1 Plan Agent 的 Prompt 迭代优化机制（阶段 B 补充）
+
+**问题**：Plan Agent 的 Prompt 质量直接决定 DocType 匹配准确率，但 Prompt 调优需要大量测试数据。
+
+**建议方案**：
+
+#### B.5 新增 Prompt 调优周期
+
+在阶段 B 增加 Prompt 调优子阶段，周期 1-2 周：
+
+```
+调优流程：
+1. 收集 5-10 个不同行业的招标文件作为测试集
+2. 每次修改 Prompt 后，跑完整测试集
+3. 统计 DocType 匹配准确率、confidence 分布、gap 识别率
+4. 人工审核低 confidence 匹配（<0.7），标注正确/错误
+5. 基于错误案例调整 Prompt 措辞、示例、约束条件
+6. 重复直到准确率 ≥ 90% 且稳定
+```
+
+**具体措施**：
+
+- [ ] 新增 `tests/test_plan_agent_prompt.py`：Prompt 调优回归测试
+  ```python
+  # 测试集：5-10 个不同行业招标文件
+  # 验证指标：
+  #   - DocType 匹配准确率 ≥ 90%
+  #   - confidence < 0.7 的匹配数 ≤ 10%
+  #   - capability_gaps 识别率 ≥ 80%
+  ```
+- [ ] 新增 `scripts/evaluate_plan_agent.py`：自动化评估脚本
+  ```python
+  # 读取 execution_plan.json + 人工标注的 ground_truth
+  # 输出：准确率、召回率、F1、confidence 分布图
+  # 保存到 configs/plan_agent_evaluation/ 目录
+  ```
+- [ ] 在阶段 B.4 验证标准中增加：
+  ```
+  # 验证：Prompt 调优后，准确率从基线（~70%）提升至 ≥ 90%
+  # 验证：连续 3 次测试集跑分波动 ≤ 3%（稳定性）
+  ```
+
+**Prompt 调优记录**：
+```
+configs/plan_agent_prompt_tuning/
+├── test_set/                      # 测试集招标文件
+├── ground_truth/                  # 人工标注的正确匹配
+├── evaluation_runs/               # 每次调优的评估结果
+│   └── run_YYYYMMDD_HHMMSS.json
+└── prompt_versions/               # Prompt 版本管理
+    ├── v1_initial.txt
+    ├── v2_improved_accuracy.txt
+    └── tuning_history.jsonl       # 调优历史（版本、准确率、改进点）
+```
+
+---
+
+### 9.2 自学习闭环的人工 Review 入口（阶段 C 补充）
+
+**问题**：自学习闭环需要人工确认才能形成闭环，但当前方案缺少人工介入的界面。
+
+**建议方案**：
+
+#### C.4 新增人工 Review 工作流
+
+在阶段 C 的三个闭环中，增加人工确认环节：
+
+```
+人工 Review 流程：
+1. 自动收集 → 人工审核 → 确认/修正 → 回写系统
+2. 每个闭环都有独立的 review 队列
+3. 支持批量审核和单条审核
+```
+
+**具体措施**：
+
+- [ ] 新增 `scripts/review_queue_manager.py`：Review 队列管理
+  ```python
+  # 功能：
+  #   1. 从各闭环收集待 review 的条目
+  #   2. 按优先级排序（high/medium/low）
+  #   3. 输出待审核清单（JSON + Markdown）
+  #   4. 接收审核结果，更新状态
+  #
+  # 待审核条目类型：
+  #   - Prompt 改进建议（闭环一）
+  #   - 新 Builder 脚手架（闭环二）
+  #   - 素材匹配规则草案（闭环三）
+  ```
+
+- [ ] 新增 `configs/review_queue/` 目录结构：
+  ```
+  configs/review_queue/
+  ├── prompt_improvements/         # Prompt 改进建议
+  │   ├── pending/
+  │   ├── approved/
+  │   └── rejected/
+  ├── builder_scaffolds/           # Builder 脚手架
+  │   ├── pending/
+  │   ├── approved/
+  │   └── rejected/
+  ├── match_rules/                 # 素材匹配规则
+  │   ├── pending/
+  │   ├── approved/
+  │   └── rejected/
+  └── review_history.jsonl         # 审核历史记录
+  ```
+
+- [ ] 新增 `scripts/batch_review.py`：批量审核工具
+  ```python
+  # 用法：
+  #   python scripts/batch_review.py --type prompt_improvements --action approve --ids "imp_001,imp_002"
+  #   python scripts/batch_review.py --type builder_scaffolds --action reject --ids "scaffold_001" --reason "与现有功能重复"
+  #
+  # 支持：
+  #   - 批量审核（approve/reject）
+  #   - 单条审核（带备注）
+  #   - 审核历史查询
+  ```
+
+- [ ] 新增 `docs/review_guide.md`：人工审核指南
+  ```
+  # 审核要点：
+  # 1. Prompt 改进建议：
+  #    - 是否与现有 Prompt 冲突？
+  #    - 改进是否通用？还是特定案例？
+  #    - 预期效果是否可验证？
+  #
+  # 2. Builder 脚手架：
+  #    - 是否与现有 Builder 功能重复？
+  #    - 接口设计是否合理？
+  #    - 测试用例是否充分？
+  #
+  # 3. 素材匹配规则：
+  #    - 规则是否准确？
+  #    - 是否与现有规则冲突？
+  #    - 适用范围是否明确？
+  ```
+
+---
+
+### 9.3 并行执行的监控面板（阶段 D 补充）
+
+**问题**：并行执行时难以追踪每个标项文件的执行状态，出错时定位困难。
+
+**建议方案**：
+
+#### D.3 新增执行状态监控
+
+在阶段 D 增加执行状态可视化：
+
+```
+监控能力：
+1. 实时查看每个标项文件的执行状态
+2. 查看执行时间、资源消耗
+3. 查看错误日志和重试次数
+4. 支持取消正在执行的任务
+```
+
+**具体措施**：
+
+- [ ] 新增 `scripts/execution_monitor.py`：执行监控服务
+  ```python
+  # 功能：
+  #   1. 监听并行执行器的状态变化
+  #   2. 记录每个标项文件的：
+  #      - 开始时间、结束时间、耗时
+  #      - 当前步骤（step_0_plan / step_2_requirements / ...）
+  #      - 状态（pending / running / completed / failed / cancelled）
+  #      - 错误信息（如果有）
+  #   3. 支持 WebSocket 推送实时状态
+  #   4. 支持 REST API 查询状态
+  ```
+
+- [ ] 新增 `configs/execution_logs/` 目录结构：
+  ```
+  configs/execution_logs/
+  ├── {execution_id}/              # 每次执行的唯一 ID
+  │   ├── execution_plan.json      # 执行计划快照
+  │   ├── status.json              # 实时状态
+  │   ├── metrics.json             # 执行指标
+  │   └── item_logs/               # 每个标项文件的日志
+  │       ├── {item_id}.log
+  │       └── {item_id}.json       # 结构化日志
+  └── execution_history.jsonl      # 历史执行记录
+  ```
+
+- [ ] 新增 `scripts/execution_dashboard.py`：Web 监控面板（可选）
+  ```python
+  # 基于 Flask/FastAPI 的轻量级 Web 面板
+  # 功能：
+  #   1. 实时显示所有标项文件的执行状态
+  #   2. 显示执行时间线（甘特图）
+  #   3. 显示资源消耗（LLM 调用次数、API 费用）
+  #   4. 支持查看详细日志
+  #   5. 支持取消正在执行的任务
+  #
+  # 启动：
+  #   python scripts/execution_dashboard.py --port 8080
+  #   访问 http://localhost:8080
+  ```
+
+- [ ] 新增 `configs/project.json` 扩展字段：
+  ```json
+  {
+    "upgrade": {
+      "parallel_execution_enabled": false,
+      "max_parallel_items": 3,
+      "monitoring": {
+        "enabled": true,
+        "log_level": "INFO",
+        "dashboard_port": 8080,
+        "retention_days": 30
+      }
+    }
+  }
+  ```
+
+- [ ] 在阶段 D.2 资源控制中增加：
+  ```
+  监控指标：
+  - 并行度：当前同时执行的标项数
+  - 吞吐量：每小时完成的标项数
+  - 资源消耗：LLM 调用次数、API 费用
+  - 错误率：失败任务占比
+  - 平均耗时：每个标项文件的平均执行时间
+  ```
+
+---
+
+### 9.4 补充建议的实施优先级
+
+```
+P0（必须做，与阶段 B 同步）
+├── B.5 Prompt 调优周期
+└── evaluate_plan_agent.py 自动化评估
+
+P1（核心升级，与阶段 C 同步）
+├── C.4 Review 队列管理
+└── batch_review.py 批量审核工具
+
+P2（性能提升，与阶段 D 同步）
+├── D.3 执行监控服务
+└── execution_dashboard.py Web 面板（可选）
+```
+
+---
+

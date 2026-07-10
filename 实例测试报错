@@ -1,0 +1,115 @@
+以下是在实例测试环节日志：
+[03:00:29] 正在解析招标文件...
+[03:00:29] [tender_parser] 启动中...
+[03:00:32] [tender_parser] 完成 (14 行输出)
+[03:00:32] tender_parser 完成
+[03:00:32] 解析完成: 29 个章节, 267 个模板块
+[03:00:32] Plan Agent 正在分析标书结构 (调用 DeepSeek API)...
+[03:00:32] [Plan Agent] 启动中...
+[03:03:04] [Plan Agent] 完成 (18 行输出)
+[03:03:04] Plan Agent 完成
+[03:03:04] Plan Agent 完成: 1 标项, 80 章节, 1 匹配, 0 缺口
+[03:03:04] 执行计划已就绪 — 80 章节, 1 匹配, 0 缺口。请确认后继续
+[03:04:41] 正在生成需求规格书骨架...
+[03:04:41] [generate_skeleton] 启动中...
+[03:04:42] [generate_skeleton] 完成 (15 行输出)
+[03:04:42] generate_skeleton 完成
+[03:04:42] 正在逐章节填充需求规格书 (调用 DeepSeek API)...
+[03:04:42] [fill_requirements] 启动中...
+[03:04:55] fill_requirements 失败 (exit=1): [错误] 验证失败 (9 个错误):
+    - project_info.name 仍为占位符
+    - project_info.bid_no 仍为占位符
+    - project_info.deadline 仍为占位符
+    - scoring_matrix 为空数组（任何招标项目都应有评分标准）
+    - 占位符未填写: project_info.name = '【待填写】'
+    - 占位符未填写: project_info.bid_no = '【待填写】'
+    - 占位符未填写: project_info.deadline = '【待填写】'
+    
+[03:04:55] 正在逐章节撰写标书内容 (调用 DeepSeek API)...
+[03:04:55] [compose_content] 启动中...
+[03:04:58] [compose_content] 完成 (1 行输出)
+[03:04:58] compose_content 完成
+[03:04:58] 内容撰写完成，准备运行管道...
+[03:04:58] 正在门禁检查...
+[03:04:58] [pre_pipeline_check] 启动中...
+[03:04:58] pre_pipeline_check 失败 (exit=1): Traceback (most recent call last):
+  File "D:\微信\聊天文件\xwechat_files\wxid_5gj5pdx96ztt22_f18f\msg\file\2026-07\标书撰写skill和素材库\标书撰写skill和素材库\bid-skill\bid-skill\scripts\pre_pipeline_check.py", line 34, in <module>
+    from app.contracts.schema_loader import SchemaLoader
+  File "D:\微信\聊天文件\xwechat_fi
+[03:04:58] 正在渲染标书 docx...
+[03:04:58] [run_bid_pipeline] 启动中...
+[03:04:59] run_bid_pipeline 失败 (exit=1): Traceback (most recent call last):
+  File "D:\微信\聊天文件\xwechat_files\wxid_5gj5pdx96ztt22_f18f\msg\file\2026-07\标书撰写skill和素材库\标书撰写skill和素材库\bid-skill\bid-skill\scripts\run_bid_pipeline.py", line 36, in <module>
+    from template_filler import generate_fill_actions
+ModuleNotFoundError: No module nam
+[03:04:59] 正在审核标书质量...
+[03:04:59] [post_pipeline_check] 启动中...
+[03:04:59] post_pipeline_check 失败 (exit=1): 🔍 检查标书内容质量...
+1. 检查 generated_bid.docx:
+2. 检查 fill_actions.json:
+3. 检查 review_checklist.json:
+4. 检查图片重复插入:
+  ✓ 无异常重复
+5. 检查认证名称字段:
+  ✓ 无路径泄露到名称字段
+6. 检查 section 覆盖率:
+  ✓ 所有 builder 均产出了 action
+⚠️ 警告（1项）：
+  - review_checklist.json 不存在，无法自动校验审核结果
+❌ 错误（2项）：
+  - generated_bid.docx 不存在
+  - fill_actions.jso
+[03:04:59] 正在打包产物...
+[03:04:59] 标书生成完成（产物待检查）
+
+以下是实例测试环节的cmd终端提示的报错信息：
+Exception in callback _ProactorBaseWritePipeTransport._loop_writing()
+handle: <Handle _ProactorBaseWritePipeTransport._loop_writing()>
+Traceback (most recent call last):
+  File "D:\Python\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\asyncio\proactor_events.py", line 382, in _loop_writing
+    assert f is self._write_fut
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Exception in callback _ProactorBaseWritePipeTransport._loop_writing()
+handle: <Handle _ProactorBaseWritePipeTransport._loop_writing()>
+Traceback (most recent call last):
+  File "D:\Python\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\asyncio\proactor_events.py", line 382, in _loop_writing
+    assert f is self._write_fut
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Exception in callback _ProactorBaseWritePipeTransport._loop_writing()
+handle: <Handle _ProactorBaseWritePipeTransport._loop_writing()>
+Traceback (most recent call last):
+  File "D:\Python\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\asyncio\proactor_events.py", line 382, in _loop_writing
+    assert f is self._write_fut
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Exception in callback _ProactorBaseWritePipeTransport._loop_writing()
+handle: <Handle _ProactorBaseWritePipeTransport._loop_writing()>
+Traceback (most recent call last):
+  File "D:\Python\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\asyncio\proactor_events.py", line 382, in _loop_writing
+    assert f is self._write_fut
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Exception in callback _ProactorBaseWritePipeTransport._loop_writing()
+handle: <Handle _ProactorBaseWritePipeTransport._loop_writing()>
+Traceback (most recent call last):
+  File "D:\Python\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\asyncio\proactor_events.py", line 382, in _loop_writing
+    assert f is self._write_fut
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

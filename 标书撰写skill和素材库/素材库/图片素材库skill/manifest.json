@@ -1,0 +1,9 @@
+{
+  "manifest_version": "1.0",
+  "asset_library": {
+    "library_root": "..",
+    "core_info_root": "../00_公司核心信息",
+    "style_root": "../14_投标保证金及银行材料",
+    "data_root": "../图片素材库数据"
+  }
+}

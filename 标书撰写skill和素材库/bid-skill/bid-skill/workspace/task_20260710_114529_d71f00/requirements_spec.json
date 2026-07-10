@@ -1,0 +1,103 @@
+{
+  "parse_run_id": "dcda0c26bd75_20260710114531",
+  "project_info": {
+    "name": "框架协议采购项目",
+    "bid_no": "详见供应商须知前附表",
+    "deadline": "详见供应商须知前附表",
+    "purchaser": "主管预算单位及其委托的采购代理机构、集中采购机构",
+    "budget": "",
+    "packages": []
+  },
+  "qualification_requirements": [
+    {
+      "id": "Q1",
+      "requirement": "供应商资格要求：详见供应商须知前附表",
+      "source": "第三章 供应商须知",
+      "source_text_exact": "1.4.1供应商资格要求：详见供应商须知前附表",
+      "evidence_needed": "按照征集公告的规定获得征集文件",
+      "scoring_related": false,
+      "scoring_note": ""
+    },
+    {
+      "id": "Q2",
+      "requirement": "本项目是否接受联合体响应，见供应商须知前附表规定。如接受联合体响应，联合体各方均必须具备《中华人民共和国政府采购法》第二十二条第一款规定的基本条件。",
+      "source": "第三章 供应商须知",
+      "source_text_exact": "1.4.3本项目是否接受联合体响应，见供应商须知前附表规定。如接受联合体响应，联合体响应要求如下：...以联合体形式参加响应的，联合体各方均必须具备《中华人民共和国政府采购法》第二十二条第一款规定的基本条件。",
+      "evidence_needed": "联合体协议书",
+      "scoring_related": false,
+      "scoring_note": ""
+    },
+    {
+      "id": "Q3",
+      "requirement": "本项目不允许转包。本项目是否允许分包详见供应商须知前附表，本项目不允许违法分包。",
+      "source": "第三章 供应商须知",
+      "source_text_exact": "1.6.1如征集文件其他地方无特别规定，本项目不允许转包。1.6.2本项目是否允许分包详见供应商须知前附表，本项目不允许违法分包。",
+      "evidence_needed": "响应文件中载明分包承担主体及资质条件",
+      "scoring_related": false,
+      "scoring_note": ""
+    }
+  ],
+  "scoring_matrix": [],
+  "invalid_bid_conditions": [
+    {
+      "id": "R1",
+      "condition": "供应商在响应活动中提供任何虚假材料，将报监管部门查处",
+      "severity": "fatal",
+      "source": "第三章 供应商须知",
+      "source_text_exact": "1.7.3供应商在响应活动中提供任何虚假材料，将报监管部门查处；",
+      "our_action": "passed"
+    }
+  ],
+  "format_requirements": {
+    "paper_size": "A4",
+    "binding": "",
+    "copies": "",
+    "seal_requirement": "公章是指根据我国对公章的管理规定，用供应商法定主体行为名称制作的印章，财务章、部门章、分公司章、工会章、合同章、响应专用章、业务专用章及银行的转账章、现金收讫章、现金付讫章等其他形式印章均不能代替公章。签章是指电子签名的一种表现形式。",
+    "font": "",
+    "other": [
+      "书面形式包括合同书、信件、电报、电传等，以电子数据交换、电子邮件等方式能够有形地表现所载内容，并可以随时调取查用的数据电文，视为书面形式。"
+    ]
+  },
+  "section_requirements": [
+    {
+      "section_id": "section-306",
+      "title": "2.2.5响应保证金：本项目不收取响应保证金。",
+      "type": "evidence_attach",
+      "doc_type": "attachment_placeholder",
+      "requirements": [
+        "本项目不收取响应保证金"
+      ],
+      "scoring_link": [],
+      "evidence_list": [],
+      "tailoring_hint": ""
+    },
+    {
+      "section_id": "section-512",
+      "title": "4.3本项目的附件及图纸详见供应商须知前附表。",
+      "type": "evidence_attach",
+      "doc_type": "attachment_placeholder",
+      "requirements": [
+        "查阅供应商须知前附表，获取本项目的所有附件及图纸清单",
+        "确保所有附件及图纸按要求准备齐全"
+      ],
+      "scoring_link": [],
+      "evidence_list": [],
+      "tailoring_hint": ""
+    },
+    {
+      "section_id": "section-516",
+      "title": "5.2本征集文件是根据国家有关法律及有关政策、法规和参照国际惯例编制，解释权属采购代理机构。",
+      "type": "evidence_attach",
+      "doc_type": "",
+      "requirements": [
+        "投标人应确认已阅读并理解本征集文件依据国家有关法律、政策、法规及国际惯例编制",
+        "投标人应认可采购代理机构对本征集文件拥有解释权"
+      ],
+      "scoring_link": [],
+      "evidence_list": [],
+      "tailoring_hint": ""
+    }
+  ],
+  "cross_references_resolved": [],
+  "ambiguities": []
+}

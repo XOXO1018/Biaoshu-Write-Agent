@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "requirements_spec",
+  "type": "object",
+  "required": ["parse_run_id", "project_info", "section_requirements"],
+  "properties": {
+    "parse_run_id": {"type": "string", "minLength": 1},
+    "project_info": {
+      "type": "object",
+      "required": ["bid_no"],
+      "properties": {
+        "name": {"type": "string"},
+        "project_name": {"type": "string"},
+        "bid_no": {"type": "string"},
+        "purchaser": {"type": "string"},
+        "agency": {"type": "string"},
+        "agent": {"type": "string"},
+        "deadline": {"type": "string"},
+        "budget": {"type": ["string", "number", "null"]},
+        "packages": {"type": ["array", "object", "string", "null"]},
+        "bond_amount": {"type": ["string", "number", "null"]},
+        "bond_method": {"type": "string"},
+        "contract_period": {"type": "string"},
+        "procurement_method": {"type": "string"},
+        "service_location": {"type": "string"},
+        "service_period": {"type": "string"},
+        "project_overview": {"type": "string"}
+      }
+    },
+    "qualification_requirements": {"type": "array", "items": {"type": "object"}},
+    "scoring_matrix": {"type": "array", "items": {"type": "object"}},
+    "invalid_bid_conditions": {"type": "array", "items": {"type": "object"}},
+    "format_requirements": {"type": ["object", "array"]},
+    "cross_references_resolved": {"type": ["object", "array", "boolean"]},
+    "section_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id"],
+        "properties": {
+          "section_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "doc_type": {"type": "string"},
+          "type": {"type": "string", "enum": ["builder", "content_compose", "table_fill", "evidence_attach", "skip", "text_replace", "docx_merge"]},
+          "requirements": {"type": ["array", "object", "string"]},
+          "evidence_list": {"type": ["array", "object"]},
+          "scoring_link": {"type": ["array", "object", "string", "null"]}
+        }
+      }
+    },
+    "ambiguities": {"type": "array", "items": {"type": ["object", "string"]}}
+  }
+}

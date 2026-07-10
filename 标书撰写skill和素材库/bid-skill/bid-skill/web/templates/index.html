@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标书撰写系统</title>
+<style>
+:root {
+  --bg: #f0f2f5; --card: #fff; --primary: #1677ff; --primary-hover: #4096ff;
+  --success: #52c41a; --warning: #faad14; --error: #ff4d4f; --text: #1f1f1f;
+  --text-secondary: #666; --border: #e8e8e8; --radius: 8px; --shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC',sans-serif;background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--card);border-right:1px solid var(--border);padding:16px 0;flex-shrink:0}
+.sidebar .logo{padding:0 20px 20px;font-size:16px;font-weight:700;color:var(--primary);border-bottom:1px solid var(--border);margin-bottom:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:14px;color:var(--text-secondary);transition:all .2s;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{color:var(--primary);background:#e6f4ff}
+.nav-item.active{color:var(--primary);background:#e6f4ff;border-right:3px solid var(--primary);font-weight:600}
+.nav-badge{font-size:11px;padding:1px 7px;border-radius:10px;margin-left:auto;background:#fff2f0;color:var(--error)}
+.main{flex:1;padding:24px;overflow-y:auto}
+.page{display:none}
+.page.active{display:block}
+
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card-header h2{font-size:16px;font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:#fafafa;font-weight:600;color:var(--text-secondary)}
+tr:hover td{background:#fafafa}
+
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500}
+.tag-ok{background:#f6ffed;color:var(--success);border:1px solid #b7eb8f}
+.tag-warn{background:#fffbe6;color:#d48806;border:1px solid #ffe58f}
+.tag-error{background:#fff2f0;color:var(--error);border:1px solid #ffccc7}
+.tag-info{background:#e6f4ff;color:var(--primary);border:1px solid #91caff}
+.tag-running{background:#fff7e6;color:#fa8c16;border:1px solid #ffd591}
+.tag-gray{background:#f5f5f5;color:#999;border:1px solid #d9d9d9}
+
+.btn{padding:8px 16px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:13px;transition:all .2s;background:#fff;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-hover);color:#fff}
+.btn-danger{border-color:var(--error);color:var(--error)}
+.btn-danger:hover{background:var(--error);color:#fff}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-xs{padding:2px 8px;font-size:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat-card{background:var(--card);padding:16px;border-radius:var(--radius);border-left:3px solid var(--primary);box-shadow:var(--shadow)}
+.stat-card .label{font-size:12px;color:var(--text-secondary);margin-bottom:4px}
+.stat-card .value{font-size:24px;font-weight:700}
+.stat-card.green{border-left-color:var(--success)}
+.stat-card.red{border-left-color:var(--error)}
+.stat-card.yellow{border-left-color:var(--warning)}
+.stat-card.running{border-left-color:#fa8c16}
+
+.progress-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress-bar .fill{height:100%;background:var(--primary);transition:width .3s;border-radius:4px;position:relative}
+.progress-bar .fill.running{background:linear-gradient(90deg,var(--primary),#69b1ff,var(--primary));background-size:200% 100%;animation:shimmer 2s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.progress-text{font-size:13px;color:var(--text-secondary);margin:4px 0;font-weight:500}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:24px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.2);min-width:720px}
+.modal h3{margin-bottom:16px}
+
+.upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer;transition:all .3s;background:#fafafa}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--primary);background:#e6f4ff}
+.upload-zone .icon{font-size:40px;margin-bottom:8px}
+.upload-zone .text{font-size:14px;color:var(--text-secondary)}
+
+.pipeline-stages{display:flex;gap:0;margin:16px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.pipeline-stage{flex:1;padding:14px 8px;text-align:center;font-size:12px;color:var(--text-secondary);background:#fafafa;border-right:1px solid var(--border);position:relative;transition:all .3s}
+.pipeline-stage:last-child{border-right:none}
+.pipeline-stage .stage-icon{font-size:20px;margin-bottom:4px;display:block}
+.pipeline-stage .stage-label{font-weight:500}
+.pipeline-stage.active{background:var(--primary);color:#fff}
+.pipeline-stage.active .stage-label{color:#fff}
+.pipeline-stage.done{background:#f6ffed;color:var(--success)}
+.pipeline-stage.failed{background:#fff2f0;color:var(--error)}
+.pipeline-stage.running{background:#fff7e6;color:#fa8c16;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+.log-container{background:#1a1a2e;color:#e0e0e0;padding:16px;border-radius:var(--radius);max-height:450px;overflow-y:auto;font-family:'Consolas','SF Mono','Courier New',monospace;font-size:12px;line-height:1.7}
+.log-container .log-line{padding:1px 0;white-space:pre-wrap;word-break:break-all}
+.log-container .log-line.ts{color:#666;margin-right:8px}
+.log-container .log-line .ts{color:#666}
+.log-container .log-line.err{color:#f44747;font-weight:500}
+.log-container .log-line.warn{color:#e5b73c}
+.log-container .log-line.info{color:#4ec9b0}
+.log-container .log-line.stdout{color:#a0a0a0}
+.log-container .empty-log{color:#666;text-align:center;padding:40px;font-style:italic}
+
+.file-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;font-size:13px}
+.file-card:hover{background:#fafafa}
+
+.section-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:13px;flex-wrap:wrap}
+.gap-card{padding:12px;margin-bottom:8px;border-radius:6px;border-left:3px solid var(--warning);background:#fffbe6;font-size:13px}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-secondary)}
+
+.toast{position:fixed;top:20px;right:20px;padding:12px 20px;border-radius:var(--radius);background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:200;font-size:13px;animation:slideIn .3s}
+.toast.error{border-left:3px solid var(--error)}
+.toast.success{border-left:3px solid var(--success)}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.form-group{margin-bottom:14px}
+.form-group label{display:block;margin-bottom:4px;font-weight:500;font-size:13px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 2px rgba(22,119,255,.1)}
+
+.live-indicator{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--success)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+
+@media(max-width:768px){.sidebar{display:none}.main{padding:12px}.pipeline-stages{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar">
+  <div class="logo">📋 标书撰写系统 v3.0</div>
+  <button class="nav-item active" data-page="tasks" onclick="openPage('tasks')">📄 任务列表</button>
+  <button class="nav-item" data-page="plan" onclick="openPage('plan')">🗺️ 执行计划</button>
+  <button class="nav-item" data-page="materials" onclick="openPage('materials')">🗂️ 素材库</button>
+  <button class="nav-item" data-page="quality" onclick="openPage('quality')">📊 质量报告</button>
+  <button class="nav-item" data-page="gaps" onclick="openPage('gaps')">⚠️ 缺口 <span class="nav-badge" id="gapBadge"></span></button>
+  <button class="nav-item" data-page="capabilities" onclick="openPage('capabilities')">📦 能力清单</button>
+</nav>
+<main class="main">
+
+<div id="pg-tasks" class="page active">
+  <div class="card">
+    <div class="card-header"><h2>📄 任务列表</h2><button class="btn btn-primary" onclick="newTask()">+ 新建任务</button></div>
+    <div class="stat-grid" id="taskStats"></div>
+  </div>
+  <div class="card">
+    <table><thead><tr><th>项目</th><th>状态</th><th>进度</th><th>阶段</th><th>时间</th><th>操作</th></tr></thead>
+    <tbody id="taskBody"></tbody></table>
+  </div>
+</div>
+
+<div id="pg-plan" class="page">
+  <div class="card" id="planCard"><div class="empty-state">选择一个任务查看执行计划</div></div>
+</div>
+
+<div id="pg-materials" class="page">
+  <div class="card">
+    <div class="card-header"><h2>🗂️ 素材库检索</h2></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <input id="matQuery" placeholder="关键词" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px" onkeydown="if(event.key==='Enter')searchMat()">
+      <button class="btn btn-primary" onclick="searchMat()">🔍 搜索</button>
+    </div>
+    <div id="matResult" style="font-size:13px">输入关键词搜索素材库</div>
+  </div>
+</div>
+
+<div id="pg-quality" class="page">
+  <div class="card" id="qualityCard"><div class="empty-state">选择已完成的任务查看质量报告</div></div>
+</div>
+
+<div id="pg-gaps" class="page">
+  <div class="card">
+    <div class="card-header"><h2>⚠️ 能力缺口追踪</h2></div>
+    <div class="stat-grid" id="gapStats"></div>
+    <div id="gapList" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<div id="pg-capabilities" class="page">
+  <div class="card">
+    <div class="card-header"><h2>📦 系统能力清单</h2></div>
+    <div id="capGrid"></div>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- 新建任务 -->
+<div class="modal-overlay" id="mdNewTask">
+  <div class="modal">
+    <h3>📁 新建任务 — 上传招标文件</h3>
+    <div class="form-group"><label>项目名称</label><input id="newProjectName" placeholder="留空则从文件名提取"></div>
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+      <div class="icon">📁</div><div class="text">点击或拖拽招标文件（.docx）</div>
+    </div>
+    <input type="file" id="fileInput" accept=".docx" style="display:none" onchange="filePicked(this.files)">
+    <div id="fileInfo" style="margin-top:12px;display:none"></div>
+    <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeMd('mdNewTask')">取消</button>
+      <button class="btn btn-primary" id="btnCreate" disabled onclick="createTask()">创建并开始</button>
+    </div>
+  </div>
+</div>
+
+<!-- 任务详情（实时日志版） -->
+<div class="modal-overlay" id="mdDetail">
+  <div class="modal" style="min-width:780px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 id="detailTitle" style="margin:0">任务详情</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="live-indicator" id="liveIndicator" style="display:none"><span class="live-dot"></span>实时</span>
+        <button class="btn btn-sm btn-danger" onclick="deleteTask()">🗑 删除</button>
+      </div>
+    </div>
+
+    <!-- 管道阶段可视化 -->
+    <div class="pipeline-stages" id="pipelineStages">
+      <div class="pipeline-stage" data-s="created"><span class="stage-icon">📄</span><span class="stage-label">创建</span></div>
+      <div class="pipeline-stage" data-s="parsing"><span class="stage-icon">🔍</span><span class="stage-label">解析</span></div>
+      <div class="pipeline-stage" data-s="planning"><span class="stage-icon">🧠</span><span class="stage-label">规划</span></div>
+      <div class="pipeline-stage" data-s="awaiting_confirm"><span class="stage-icon">✅</span><span class="stage-label">确认</span></div>
+      <div class="pipeline-stage" data-s="executing"><span class="stage-icon">⚙️</span><span class="stage-label">生成</span></div>
+      <div class="pipeline-stage" data-s="reviewing"><span class="stage-icon">🔎</span><span class="stage-label">审核</span></div>
+      <div class="pipeline-stage" data-s="packaging"><span class="stage-icon">📦</span><span class="stage-label">打包</span></div>
+      <div class="pipeline-stage" data-s="done"><span class="stage-icon">🎉</span><span class="stage-label">完成</span></div>
+    </div>
+
+    <div class="progress-bar"><div class="fill" id="detailBar" style="width:0%"></div></div>
+    <div class="progress-text" id="detailMsg">等待中...</div>
+
+    <!-- 实时日志 -->
+    <div class="log-container" id="liveLog"></div>
+
+    <div id="detailFiles" style="margin-top:12px"></div>
+    <div id="detailActions" style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"></div>
+    <div style="margin-top:12px;display:flex;justify-content:flex-end">
+      <button class="btn" onclick="closeMd('mdDetail')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const A=''; let curTask=null,curWS=null,selFile=null,logLines=[];
+
+function toast(m,t){const e=document.createElement('div');e.className='toast '+(t||'success');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
+function openPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));document.getElementById('pg-'+n).classList.add('active');document.querySelector('[data-page="'+n+'"]').classList.add('active');if(n==='tasks')loadTasks();if(n==='gaps')loadGaps();if(n==='capabilities')loadCaps()}
+function showMd(id){document.getElementById(id).classList.add('show')}
+function closeMd(id){document.getElementById(id).classList.remove('show')}
+function dt(s){return(s||'').replace('T',' ').substring(0,19)}
+
+function newTask(){selFile=null;document.getElementById('newProjectName').value='';document.getElementById('fileInfo').style.display='none';document.getElementById('btnCreate').disabled=true;document.getElementById('fileInput').value='';showMd('mdNewTask')}
+function filePicked(fs){if(!fs||!fs.length)return;selFile=fs[0];document.getElementById('fileInfo').style.display='block';document.getElementById('fileInfo').innerHTML=`<div class="file-card"><span>📄</span><span style="flex:1;font-weight:500">${selFile.name}</span><span style="color:var(--text-secondary);font-size:12px">${(selFile.size/1024).toFixed(0)}KB</span></div>`;document.getElementById('btnCreate').disabled=false;if(!document.getElementById('newProjectName').value)document.getElementById('newProjectName').value=selFile.name.replace(/\.docx?$/i,'');}
+
+async function createTask(){
+  if(!selFile)return;const fd=new FormData();fd.append('file',selFile);fd.append('project_name',document.getElementById('newProjectName').value);
+  document.getElementById('btnCreate').disabled=true;document.getElementById('btnCreate').textContent='创建中...';
+  const r=await fetch(A+'/api/tasks',{method:'POST',body:fd});const d=await r.json();
+  if(d.task_id){toast('任务创建成功！实时进度已开启','success');closeMd('mdNewTask');loadTasks();setTimeout(()=>showDetail(d.task_id),400);}
+  else{toast(d.error||'失败','error');}document.getElementById('btnCreate').disabled=false;document.getElementById('btnCreate').textContent='创建并开始';}
+
+async function loadTasks(){
+  try{
+    const r=await fetch(A+'/api/tasks');const d=await r.json();const ts=d.tasks||[];
+    document.getElementById('taskStats').innerHTML=`
+      <div class="stat-card"><div class="label">总任务</div><div class="value">${ts.length}</div></div>
+      <div class="stat-card green"><div class="label">已完成</div><div class="value">${ts.filter(t=>t.status==='completed').length}</div></div>
+      <div class="stat-card yellow"><div class="label">待确认</div><div class="value">${ts.filter(t=>t.status==='awaiting_confirm').length}</div></div>
+      <div class="stat-card red"><div class="label">失败</div><div class="value">${ts.filter(t=>t.status==='failed').length}</div></div>`;
+    const sm={created:['已创建','info'],parsing:['解析中','running'],planning:['规划中','running'],awaiting_confirm:['待确认','warn'],executing:['生成中','running'],reviewing:['审核中','running'],packaging:['打包中','running'],completed:['已完成','ok'],failed:['失败','error']};
+    document.getElementById('taskBody').innerHTML=ts.map(t=>{
+      const s=sm[t.status]||[t.status,'gray'];const pn=t.project_name||'未命名';
+      const barCls = ['running'].includes(s[1]) ? 'running' : '';
+      return`<tr>
+        <td><strong>${pn}</strong><br><code style="font-size:10px;color:var(--text-secondary)">${(t.id||'').substring(0,22)}...</code></td>
+        <td><span class="tag tag-${s[1]}">${s[0]}</span></td>
+        <td><div class="progress-bar" style="width:80px"><div class="fill ${barCls}" style="width:${t.progress||0}%"></div></div></td>
+        <td style="font-size:12px;color:var(--text-secondary)">${t.stage||'?'}</td>
+        <td style="font-size:11px;color:var(--text-secondary)">${dt(t.created_at)}</td>
+        <td style="white-space:nowrap">
+          <button class="btn btn-sm" onclick="showDetail('${t.id}')">📋 详情</button>
+          ${t.status==='awaiting_confirm'?`<button class="btn btn-sm btn-primary" onclick="showPlan('${t.id}')">确认</button>`:''}
+          ${t.status==='completed'?`<button class="btn btn-sm btn-primary" onclick="dl('${t.id}')">⬇ 下载</button>`:''}
+          ${t.status==='completed'?`<button class="btn btn-sm" onclick="showQuality('${t.id}')">📊 质量</button>`:''}
+        </td></tr>`;}).join('');
+  }catch(e){document.getElementById('taskBody').innerHTML=`<tr><td colspan="6" style="color:var(--error)">加载失败: ${e.message}</td></tr>`;}}
+
+function dl(tid){window.open(A+'/api/tasks/'+tid+'/download/generated_bid.docx','_blank')}
+
+// ═══ 实时详情（WebSocket 流式更新） ═══
+async function showDetail(tid){
+  curTask=tid; logLines=[];
+  document.getElementById('liveLog').innerHTML='<div class="empty-log">连接中...</div>';
+  document.getElementById('detailMsg').textContent='加载中...';
+  document.getElementById('detailFiles').innerHTML='';
+  document.getElementById('detailActions').innerHTML='';
+  document.getElementById('liveIndicator').style.display='none';
+
+  // 先加载 DB 中已有数据
+  try{
+    const r=await fetch(A+'/api/tasks/'+tid);const t=await r.json();
+    if(t.error){toast(t.error,'error');return}
+    document.getElementById('detailTitle').textContent='任务 — '+(t.project_name||tid);
+    updateStageUI(t.stage, t.status, t.progress, t.message);
+    // 渲染已有日志
+    const logs=t.logs||[];
+    logLines = logs.map(l=>({ts:(l.timestamp||'').substring(11,19), level:l.level||'info', stage:l.stage||'', msg:l.message}));
+    renderAllLogs();
+    const fs=t.files||[];renderFiles(fs);
+    if(t.status==='awaiting_confirm')document.getElementById('detailActions').innerHTML=`<button class="btn btn-primary" onclick="showPlan('${tid}')">✅ 前往确认执行计划</button>`;
+    if(t.status==='completed'&&fs.length)document.getElementById('detailActions').innerHTML=`<button class="btn btn-primary" onclick="dl('${tid}')">⬇ 下载标书</button>`;
+  }catch(e){toast('加载失败','error')}
+  showMd('mdDetail');
+  wsConnect(tid);
+}
+
+function updateStageUI(stage, status, progress, message){
+  document.getElementById('detailBar').style.width=(progress||0)+'%';
+  const isRunning = ['parsing','planning','executing','reviewing','packaging'].includes(stage);
+  document.getElementById('detailBar').className = 'fill' + (isRunning ? ' running' : '');
+  document.getElementById('detailMsg').textContent=message||'';
+  document.getElementById('liveIndicator').style.display=isRunning?'inline-flex':'none';
+
+  const stages=['created','parsing','planning','awaiting_confirm','executing','reviewing','packaging','done'];
+  const ci=stages.indexOf(stage);
+  document.querySelectorAll('.pipeline-stage').forEach(el=>{
+    const s=el.dataset.s;const si=stages.indexOf(s);
+    el.className='pipeline-stage';
+    if(status==='failed'&&si<=ci){el.classList.add('failed');return}
+    if(si<ci||status==='completed')el.classList.add('done');
+    else if(si===ci){if(isRunning)el.classList.add('running');else el.classList.add('active');}
+  });
+}
+
+function renderAllLogs(){
+  const el=document.getElementById('liveLog');
+  if(logLines.length===0){el.innerHTML='<div class="empty-log">等待日志...</div>';return}
+  // 只显示最后 100 条
+  const lines = logLines.slice(-100);
+  el.innerHTML = lines.map(l=>{
+    let cls='stdout';
+    if(l.level==='error'||l.level==='err')cls='err';
+    else if(l.level==='warning'||l.level==='warn')cls='warn';
+    else if(l.level==='info')cls='info';
+    return `<div class="log-line ${cls}"><span class="ts">[${l.ts}]</span> ${escapeHtml(l.msg)}</div>`;
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+function escapeHtml(s){return(String(s||'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderFiles(fs){document.getElementById('detailFiles').innerHTML=fs.length?`<h4 style="margin:12px 0 8px">📁 产物 (${fs.length})</h4>${fs.map(f=>`<div class="file-card"><span>📄</span><span style="flex:1">${f.path}</span><span style="font-size:12px;color:var(--text-secondary)">${(f.size/1024).toFixed(1)}KB</span><a class="btn btn-sm" href="/api/tasks/${curTask}/download/${f.path}" download>⬇</a></div>`).join('')}`:'';}
+
+function wsConnect(tid){
+  if(curWS){try{curWS.close()}catch(e){}}curWS=null;
+  const ws=new WebSocket(`ws://${location.host}/ws/tasks/${tid}`);
+  curWS=ws;
+  ws.onopen=()=>{
+    document.getElementById('liveIndicator').style.display='inline-flex';
+  };
+  ws.onmessage=e=>{
+    const d=JSON.parse(e.data);
+    if(d.type==='progress'){
+      updateStageUI(d.stage, '', d.percent, d.message);
+      document.getElementById('detailMsg').textContent=d.message||'';
+    }else if(d.type==='log_line'){
+      logLines.push({ts:(d.timestamp||'').substring(11,19), level:d.level||'stdout', stage:d.stage||'', msg:d.message});
+      renderAllLogs();
+    }else if(d.type==='complete'){
+      logLines.push({ts:new Date().toTimeString().substring(0,8), level:'info', stage:'done', msg:'✅ '+d.message});
+      renderAllLogs();
+      updateStageUI('done','completed',100,d.message);
+      document.getElementById('liveIndicator').style.display='none';
+      ws.close();curWS=null;loadTasks();
+      toast('任务完成！','success');
+      // 重新加载文件列表
+      fetch(A+'/api/tasks/'+tid).then(r=>r.json()).then(t=>{renderFiles(t.files||[]);if(t.files&&t.files.length)document.getElementById('detailActions').innerHTML=`<button class="btn btn-primary" onclick="dl('${tid}')">⬇ 下载标书</button>`});
+    }else if(d.type==='error'){
+      logLines.push({ts:(d.timestamp||'').substring(11,19), level:'error', stage:'', msg:'❌ '+d.message});
+      renderAllLogs();
+      document.getElementById('liveIndicator').style.display='none';
+      ws.close();curWS=null;loadTasks();
+      toast('任务失败: '+d.message,'error');
+    }
+  };
+  ws.onclose=()=>{document.getElementById('liveIndicator').style.display='none';curWS=null;};
+  ws.onerror=()=>{ws.close();};
+}
+
+async function deleteTask(){if(!curTask||!confirm('确定删除此任务及所有产物？不可撤销。'))return;await fetch(A+'/api/tasks/'+curTask,{method:'DELETE'});toast('已删除','success');closeMd('mdDetail');loadTasks()}
+
+// ── 执行计划 ──
+async function showPlan(tid){
+  curTask=tid;
+  try{
+    const r=await fetch(A+'/api/tasks/'+tid+'/plan');
+    if(r.status===404){toast('执行计划尚未生成','error');return}
+    const p=await r.json();const ex=p.execution_plan||{};const items=ex.bid_items||[];const gaps=ex.capability_gaps||[];
+    let h=`<div class="card-header"><h2>🗺️ 执行计划</h2><span style="font-size:13px;color:var(--text-secondary)">标项:${items.length} | 章节:${items.reduce((s,i)=>s+(i.sections||[]).length,0)} | 缺口:${gaps.length}</span></div>`;
+    for(const item of items){const ss=item.sections||[];const gi=ss.filter(s=>s.action==='capability_gap').length;
+      h+=`<h3 style="margin:16px 0 6px;font-size:14px;padding-bottom:4px;border-bottom:1px solid var(--border)">📦 ${item.title} <span style="font-weight:400;font-size:12px;color:var(--text-secondary)">(${ss.length}章节, ${gi}缺口)</span></h3>`;
+      for(const s of ss){const isG=s.action==='capability_gap';const cc=s.confidence>=0.85?'var(--success)':s.confidence>=0.7?'var(--warning)':'var(--error)';
+        h+=`<div class="section-row">
+          <span class="tag ${isG?'tag-warn':'tag-ok'}">${s.section_id||'?'}</span>
+          <strong>${s.title||'?'}</strong>
+          <span class="tag tag-info">${s.matched_doc_type||'⭐ 缺口'}</span>
+          <span style="color:${cc};font-family:monospace;font-size:12px;width:50px;text-align:right">${((s.confidence||0)*100).toFixed(0)}%</span>
+          <span style="font-size:11px;color:var(--text-secondary);max-width:280px">${s.reasoning||''}</span>
+          ${isG?`<span style="display:flex;gap:4px"><button class="btn btn-xs" onclick="setGap('${tid}','${s.section_id}','content_compose')">填充</button><button class="btn btn-xs" onclick="setGap('${tid}','${s.section_id}','skip')">跳过</button><button class="btn btn-xs" onclick="setGap('${tid}','${s.section_id}','manual_required')">人工</button></span>`:''}
+        </div>`;}}
+    if(gaps.length){h+='<h3 style="margin:16px 0 8px;font-size:14px">⭐ 能力缺口</h3>';for(const g of gaps)h+=`<div class="gap-card"><strong>${g.inferred_name||'未知'}</strong><p style="color:var(--text-secondary);margin-top:4px">${g.description||''} | ${g.suggested_action||''}</p></div>`;}
+    h+=`<div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="openPage('tasks')">返回</button><button class="btn btn-primary" onclick="confirmPlan('${tid}')">✅ 确认并开始生成标书</button></div>`;
+    document.getElementById('planCard').innerHTML=h;openPage('plan');
+  }catch(e){toast('加载执行计划失败: '+e.message,'error')}
+}
+async function setGap(tid,sid,strategy){await fetch(A+'/api/tasks/'+tid+'/plan/gaps',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({gap_actions:{[sid]:strategy}})});toast('已更新','success');setTimeout(()=>showPlan(tid),200)}
+async function confirmPlan(tid){if(!confirm('确认开始执行标书生成？\n确认后将依次执行：素材匹配→撰写内容→运行管道→质量审核'))return;await fetch(A+'/api/tasks/'+tid+'/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gap_actions:{}})});toast('已开始执行！实时日志已开启','success');openPage('tasks');setTimeout(()=>showDetail(tid),300)}
+
+// ── 其他页面 ──
+async function searchMat(){const q=document.getElementById('matQuery').value.trim();if(!q){toast('请输入关键词','error');return}document.getElementById('matResult').innerHTML='<span class="spinner"></span> 搜索中...';try{const r=await fetch(A+'/api/materials?query='+encodeURIComponent(q));const d=await r.json();document.getElementById('matResult').innerHTML='<pre style="font-size:12px;white-space:pre-wrap">'+JSON.stringify(d,null,2)+'</pre>';}catch(e){document.getElementById('matResult').innerHTML='搜索失败: '+e.message}}
+async function showQuality(tid){try{const r=await fetch(A+'/api/tasks/'+tid+'/quality');const d=await r.json();document.getElementById('qualityCard').innerHTML=`<div class="card-header"><h2>📊 质量报告</h2></div><pre style="font-size:12px;white-space:pre-wrap;max-height:700px;overflow-y:auto">${JSON.stringify(d,null,2)}</pre>`;openPage('quality');}catch(e){toast('加载失败','error')}}
+async function loadGaps(){try{const r=await fetch(A+'/api/gaps');const d=await r.json();const rd=d.ready||[];document.getElementById('gapStats').innerHTML=`<div class="stat-card"><div class="label">总缺口</div><div class="value">${d.total}</div></div><div class="stat-card yellow"><div class="label">就绪</div><div class="value">${rd.length}</div></div>`;document.getElementById('gapList').innerHTML=rd.length?`<h4 style="margin-top:16px">🟡 就绪可开发</h4>${rd.map(g=>`<div class="gap-card"><strong>${g.inferred_name}</strong> (${g.count}次)<p style="margin-top:4px;color:var(--text-secondary)">${g.description||''}</p><p style="font-size:11px;color:var(--text-secondary)">${(g.section_sources||[]).join(', ')}</p><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="genScaffold('${g.inferred_name}')">⚡ 生成脚手架</button></div>`).join('')}`:'<div style="color:var(--text-secondary);padding:16px">暂无就绪缺口</div>';const b=document.getElementById('gapBadge');if(rd.length){b.style.display='inline-block';b.textContent=rd.length}else{b.style.display='none'}}catch(e){}}
+async function genScaffold(n){toast('生成中...','success');const r=await fetch(A+'/api/gaps/'+encodeURIComponent(n)+'/scaffold',{method:'POST'});const d=await r.json();toast(d.ok?'脚手架已生成':'生成失败',d.ok?'success':'error')}
+async function loadCaps(){try{const r=await fetch(A+'/api/capabilities');const d=await r.json();const ts=d.doc_types||[];const grp={};for(const t of ts){const c=t.category_name||'其他';if(!grp[c])grp[c]=[];grp[c].push(t)}document.getElementById('capGrid').innerHTML=Object.entries(grp).map(([c,its])=>`<h4 style="margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)">${c} (${its.length})</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px">${its.map(t=>`<div style="padding:8px 12px;background:#fafafa;border-radius:6px;font-size:13px"><strong>${t.display_name}</strong> <code style="font-size:11px;color:var(--text-secondary)">${t.doc_type}</code><div style="color:var(--text-secondary);font-size:11px;margin-top:4px">${t.description||''}</div></div>`).join('')}</div>`).join('');}catch(e){}}
+
+// 初始化
+loadTasks();loadGaps();loadCaps();
+setInterval(loadTasks,10000);
+document.addEventListener('DOMContentLoaded',()=>{const z=document.getElementById('uploadZone');if(!z)return;z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('dragover')});z.addEventListener('dragleave',()=>z.classList.remove('dragover'));z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('dragover');if(e.dataTransfer.files.length)filePicked(e.dataTransfer.files)})});
+</script>
+</body>
+</html>

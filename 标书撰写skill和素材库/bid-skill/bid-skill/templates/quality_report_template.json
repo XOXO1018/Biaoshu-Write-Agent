@@ -1,0 +1,65 @@
+{
+  "$schema": "综合质检报告模板 — Claude 在步骤 8.3 合并所有审核结果后输出",
+
+  "overall_grade": "A / B / C",
+  "grade_basis": "评级依据说明（A=可直接提交, B=需少量人工补充, C=有重大缺失）",
+
+  "scoring_estimate": {
+    "technical": {
+      "score": "62/80",
+      "breakdown": [
+        {
+          "item_id": "S1",
+          "item": "评分项名称",
+          "max_score": 5,
+          "estimated_score": 4,
+          "confidence": "high / medium / low",
+          "note": "得分/失分原因"
+        }
+      ]
+    },
+    "commercial": {
+      "score": "待报价后计算 / 具体分数",
+      "breakdown": []
+    },
+    "price": {
+      "score": "待报价后计算 / 具体分数",
+      "breakdown": []
+    },
+    "total_range": "72-78 / 100",
+    "max_possible": 100
+  },
+
+  "risk_summary": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "top_risks": [
+      {
+        "severity": "high",
+        "description": "风险描述",
+        "impact": "可能的影响",
+        "mitigation": "建议的应对措施"
+      }
+    ]
+  },
+
+  "section_completion": {
+    "total": 29,
+    "completed": 0,
+    "completed_llm": 0,
+    "pending_human": 0
+  },
+
+  "human_action_required": [
+    {
+      "priority": "高 / 中 / 低",
+      "action": "需要做什么",
+      "section_id": "关联的 section ID",
+      "section_title": "关联的 section 标题",
+      "source": "来源（material_match / semantic_review / auto_check）"
+    }
+  ],
+
+  "recommendation": "针对本项目的具体建议（不是通用模板）"
+}

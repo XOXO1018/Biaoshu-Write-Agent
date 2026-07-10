@@ -1,0 +1,754 @@
+{
+  "version": "1.0",
+  "generated_by": "generate_capability_manifest.py",
+  "total_count": 28,
+  "categories": {
+    "cover_letters": "封面与函件类",
+    "basic_qualifications": "基础资质类",
+    "core_content": "核心内容类",
+    "deviation_tables": "偏离表类",
+    "pricing": "报价类",
+    "other": "其他"
+  },
+  "doc_types": [
+    {
+      "doc_type": "authorization_letter",
+      "display_name": "法定代表人授权书",
+      "description": "法定代表人授权委托书：法定代表人授权他人代表公司签署投标文件、参与开标等事宜的正式授权文件。需附法定代表人和被授权人身份证复印件",
+      "category": "cover_letters",
+      "category_name": "封面与函件类",
+      "requires": [
+        "company_name",
+        "legal_representative_name",
+        "legal_representative_title",
+        "authorized_representative_name",
+        "authorized_representative_title",
+        "project_name",
+        "bid_no"
+      ],
+      "optional": [
+        "authorized_representative_id",
+        "legal_representative_id",
+        "service_date",
+        "country_or_region",
+        "company_type",
+        "established_date",
+        "business_term",
+        "legal_representative_birth",
+        "legal_representative_gender",
+        "legal_representative_age"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交法定代表人授权委托书",
+        "非法定代表人签署投标文件时需要（如授权项目经理或投标专员代为签署）",
+        "投标文件中出现签字处非法定代表人亲笔签名的"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "authorization_letter_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "bid_bond_refund_account",
+      "display_name": "投标保证金退款账户",
+      "description": "投标保证金退款账户信息：填写公司基本存款账户信息（开户行、账号等），以便招标方在中标结束后退还投标保证金",
+      "category": "cover_letters",
+      "category_name": "封面与函件类",
+      "requires": [
+        "account_name",
+        "bank_name",
+        "bank_account",
+        "company_name",
+        "service_date"
+      ],
+      "optional": [],
+      "applicable_scenarios": [
+        "招标文件要求提供投标保证金退款账户信息",
+        "需要填写公司银行基本账户信息",
+        "招标文件要求附开户许可证"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "bid_bond_refund_account_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "bid_cover",
+      "display_name": "投标文件封面",
+      "description": "投标文件封面：包含项目名称、招标编号、投标人名称、日期等基本信息的封面页。不涉及具体内容填充。通常是投标文件的第一页",
+      "category": "cover_letters",
+      "category_name": "封面与函件类",
+      "requires": [
+        "company_name",
+        "project_name"
+      ],
+      "optional": [
+        "bid_no",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "投标文件需要封面",
+        "封面需包含项目名称、招标编号、投标人名称、日期等信息"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "bid_cover_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": [
+        "封面格式受模板限制",
+        "不支持自定义Logo插入"
+      ]
+    },
+    {
+      "doc_type": "commitment_letter",
+      "display_name": "承诺函",
+      "description": "投标承诺函：承诺投标文件真实有效、遵守招标规则、不围标串标等的综合承诺函。区别于投标函：承诺函不做价格声明，区别于诚信承诺书：承诺函是综合承诺，诚信承诺书专门针对诚信问题",
+      "category": "cover_letters",
+      "category_name": "封面与函件类",
+      "requires": [
+        "company_name",
+        "service_date"
+      ],
+      "optional": [
+        "project_name",
+        "bid_no",
+        "addressee"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交投标承诺函",
+        "需要承诺投标文件真实、准确、完整",
+        "需要承诺遵守招标程序和相关法律法规",
+        "需要承诺中标后按时签订合同"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "commitment_letter_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "integrity_commitment",
+      "display_name": "诚信承诺书",
+      "description": "诚信承诺书：专门针对诚信问题的承诺函（无围标串标、无行贿记录、无重大违法记录等）。区别于承诺函（综合承诺）和投标人情况介绍（说明性介绍）。常见关键词：廉洁承诺书、反商业贿赂承诺书",
+      "category": "cover_letters",
+      "category_name": "封面与函件类",
+      "requires": [
+        "company_name",
+        "legal_representative_name"
+      ],
+      "optional": [
+        "service_date",
+        "project_name",
+        "bid_no"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交诚信承诺书（或称'廉洁承诺书'、'反商业贿赂承诺书'）",
+        "需要承诺近三年无行贿犯罪记录",
+        "需要承诺无围标串标行为",
+        "需要承诺无重大违法记录"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "integrity_commitment_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "letter_of_bid",
+      "display_name": "投标函",
+      "description": "投标函：声明投标报价总价、工期承诺、质量标准等核心商务条款的正式函件。通常位于投标文件最前面，由法定代表人或授权代表签署。区别于承诺函：投标函侧重报价和工期，承诺函侧重真实性保证",
+      "category": "cover_letters",
+      "category_name": "封面与函件类",
+      "requires": [
+        "company_name",
+        "authorized_representative_name",
+        "authorized_representative_title",
+        "project_name",
+        "bid_no"
+      ],
+      "optional": [
+        "address",
+        "postal_code",
+        "contact_name",
+        "phone",
+        "email",
+        "legal_representative"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交投标函（或称'投标书'、'投标文件'的首页正式声明）",
+        "需要在正式函件中声明投标报价总价",
+        "需要声明工期承诺或服务期限",
+        "需要声明质量标准或服务承诺"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "letter_of_bid_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "enterprise_credit",
+      "display_name": "企业信用",
+      "description": "企业信用信息：展示公司信用状况，包括信用中国截图、政府采购网截图、企业信用评级证书、荣誉证书、纳税信用等级证明等",
+      "category": "basic_qualifications",
+      "category_name": "基础资质类",
+      "requires": [],
+      "optional": [
+        "credit_images"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提供企业信用信息",
+        "需要附信用中国网站查询截图",
+        "需要附中国政府采购网查询截图",
+        "招标文件要求提供企业信用评级证书",
+        "招标文件要求提供纳税信用等级证明"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "enterprise_credit_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "financial_report",
+      "display_name": "财务报告",
+      "description": "近三年财务报告：填写公司近三年（或指定年度）的财务审计报告关键数据，包括营业收入、净利润、纳税额等。适用于招标文件要求提供经审计的财务报告的情况",
+      "category": "basic_qualifications",
+      "category_name": "基础资质类",
+      "requires": [],
+      "optional": [
+        "financial_images",
+        "financial_table"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提供近三年（或指定年度）财务审计报告",
+        "需要提供经审计的财务报表（资产负债表、利润表、现金流量表）",
+        "评标标准中有财务状况评分项（如营业收入、净利润等）",
+        "需要证明投标人财务稳健、无重大亏损"
+      ],
+      "not_applicable_scenarios": [
+        "招标文件无财务报告要求",
+        "政府简化采购项目"
+      ],
+      "input_schema_ref": "financial_report_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "management_certification",
+      "display_name": "管理体系认证",
+      "description": "管理体系认证证书：展示公司获得的标准化管理体系认证（如ISO9001质量管理、ISO14001环境管理、ISO45001职业健康安全等）。注意：区别于行业从业资质证书（qualification_certificate）",
+      "category": "basic_qualifications",
+      "category_name": "基础资质类",
+      "requires": [],
+      "optional": [
+        "certification_table",
+        "certification_images"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提供ISO9001质量管理体系认证",
+        "招标文件要求提供ISO14001环境管理体系认证",
+        "招标文件要求提供ISO45001/OHSAS18001职业健康安全管理体系认证",
+        "招标文件要求提供其他标准化管理体系认证证书",
+        "区别于行业从业资质证书，后者属于 qualification_certificate"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "management_certification_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "qualification_certificate",
+      "display_name": "资质证书",
+      "description": "投标人资质证书：展示公司持有的行业从业资质证书（如房地产估价机构备案证书、土地评估资质、工程咨询资质等）。注意：区别于管理体系认证（ISO认证、环境管理等），后者用 management_certification",
+      "category": "basic_qualifications",
+      "category_name": "基础资质类",
+      "requires": [],
+      "optional": [
+        "qualification_images"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提供特定行业从业资质证书（如房地产估价机构备案证书、土地评估资质、工程咨询资质等）",
+        "需要附资质证书复印件或扫描件",
+        "需要证明投标人具备开展特定业务的法定资质",
+        "区别于管理体系认证（ISO9001等），后者属于 management_certification"
+      ],
+      "not_applicable_scenarios": [
+        "招标文件无资质要求",
+        "通用类采购项目"
+      ],
+      "input_schema_ref": "qualification_certificate_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "related_party_disclosure",
+      "display_name": "关联方披露",
+      "description": "关联方披露表：披露投标人与其他投标人之间的关联关系、控股关系、管理关系等。适用于招标文件要求说明'单位负责人是否为同一人'或'是否存在控股关系'等情况",
+      "category": "basic_qualifications",
+      "category_name": "基础资质类",
+      "requires": [
+        "company_name",
+        "unified_social_credit_code",
+        "legal_representative_name"
+      ],
+      "optional": [
+        "shareholder_info",
+        "related_companies",
+        "service_date",
+        "project_name",
+        "bid_no"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求披露关联方信息",
+        "需要说明是否与其他投标人存在控股/管理关系",
+        "需要披露单位负责人是否为同一人",
+        "招标文件有'关联企业不得同时投标'条款"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "related_party_disclosure_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "years_of_experience",
+      "display_name": "从业年限",
+      "description": "从业年限证明：证明公司从业年限的材料，通常通过营业执照成立日期来证明。适用于招标文件要求'公司成立X年以上'或'从事本行业X年以上'的情况",
+      "category": "basic_qualifications",
+      "category_name": "基础资质类",
+      "requires": [],
+      "optional": [
+        "years_of_experience_pages",
+        "attachment_status"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求证明投标人从业年限（如'公司成立X年以上'、'从事本行业X年以上'）",
+        "需要通过营业执照成立日期来证明从业年限",
+        "评标标准中有从业年限加分项"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "years_of_experience_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "bidder_introduction",
+      "display_name": "投标人介绍",
+      "description": "投标人情况介绍：全面介绍公司基本情况，包括公司概况、发展历程、组织架构、业务范围、技术实力、核心竞争优势、主要客户等。区别于诚信承诺书（专门承诺）、关联方披露（专门披露关联关系）",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "introduction_content"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求介绍投标人基本情况（或称'投标人情况介绍'、'公司简介'、'投标人概况'）",
+        "需要介绍公司组织架构、业务范围、技术实力",
+        "需要介绍公司发展历程和核心竞争优势",
+        "区别于承诺函类文件：这是说明性介绍，不是承诺性声明"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "bidder_introduction_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "confidentiality_measures",
+      "display_name": "保密措施",
+      "description": "保密措施方案：说明投标人对项目信息、数据安全的保密措施和管理制度，包括数据保护、人员保密协议、信息安全体系等。适用于涉密项目或招标文件明确要求保密措施的场合",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "confidentiality_content",
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求说明保密措施（或称'信息安全方案'、'数据保护方案'）",
+        "需要说明对项目相关信息和数据的保密管理制度",
+        "涉密项目或政府项目的保密要求"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "confidentiality_measures_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "consulting_service",
+      "display_name": "咨询服务",
+      "description": "咨询服务方案：专门说明咨询类服务的方法论、工作流程、质量保证措施和交付物标准。区别于 service_plan（通用方案）和 local_service（专门本地化服务）。适用于以咨询为主要服务内容的招标项目",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "consulting_content",
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交咨询服务方案",
+        "项目内容为咨询类服务（如管理咨询、技术咨询、评估咨询等）",
+        "需要说明咨询方法论、工作流程、交付物等"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "consulting_service_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "customer_satisfaction",
+      "display_name": "客户满意度",
+      "description": "客户满意度/客户评价：展示过往客户对投标人的评价、满意度调查结果、表扬信或获奖证明等。适用于招标文件要求'提供过往客户评价'或'客户满意度证明'的情况",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [],
+      "applicable_scenarios": [
+        "招标文件要求提供客户评价或满意度证明",
+        "需要附过往客户的表扬信或感谢函",
+        "招标文件要求'提供至少X份客户评价意见'",
+        "需要证明客户对服务质量的认可程度"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "customer_satisfaction_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "local_service",
+      "display_name": "本地化服务",
+      "description": "本地化服务方案：说明投标人在项目所在地的服务能力，包括本地团队配置、驻场人员安排、响应时间承诺等。适用于招标文件要求'在本地设有分支机构'或'承诺驻场服务'的情况",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "local_service_content",
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求说明本地化服务能力",
+        "需要在项目所在地设有分支机构或承诺驻场",
+        "需要说明本地响应时间和应急机制",
+        "招标文件要求'在当地有固定办公场所'或'不接受外地企业独立投标'"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "local_service_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "performance_cases",
+      "display_name": "业绩案例",
+      "description": "类似业绩案例：填写类似项目的业绩案例表格，包括项目名称、委托方、合同金额、完成时间等。可附合同关键页或验收报告扫描件。注意：需区分业绩类型（房产评估/土地评估/银行等），类型不匹配的业绩不得作为类似业绩。常见关键词：类似业绩、同类项目经验、近年完成项目",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "performance_images"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提供类似项目业绩证明",
+        "需要填写已完成类似项目的合同信息",
+        "需要附合同关键页（封面、金额页、签字页）或验收报告",
+        "评标标准中有业绩数量和金额加分项",
+        "常见关键词：类似业绩、同类项目经验、近年完成项目、过往业绩"
+      ],
+      "not_applicable_scenarios": [
+        "招标文件明确不要求业绩证明",
+        "新成立公司无业绩时"
+      ],
+      "input_schema_ref": "performance_cases_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": [
+        "业绩表格行数受模板限制",
+        "合同图片需通过素材库检索获取"
+      ]
+    },
+    {
+      "doc_type": "service_plan",
+      "display_name": "服务方案",
+      "description": "服务方案/技术方案：针对招标文件的技术要求或服务要求，撰写详细的服务方案或技术方案。需按照评分标准逐条响应，覆盖所有评分维度。区别于 consulting_service（专门咨询方法论）和 local_service（专门本地化/驻场能力）",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "plan_content"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交服务方案（或称'技术方案'、'服务实施方案'）",
+        "需要针对招标文件中的技术/服务要求逐条响应",
+        "需要按照评分标准的评分维度组织方案结构",
+        "招标文件中的服务内容描述/技术指标/质量要求章节需要撰写对应的方案响应",
+        "评标办法中的技术评分/商务评分细则对应的内容需要撰写方案",
+        "区别于 consulting_service：服务方案是通用的，咨询服务有专门的方法论",
+        "区别于 local_service：服务方案不含专门的本地化驻场内容"
+      ],
+      "not_applicable_scenarios": [
+        "招标文件无技术方案要求",
+        "仅需提交价格文件的项目"
+      ],
+      "input_schema_ref": "service_plan_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": [
+        "方案内容依赖LLM生成，质量受Prompt影响",
+        "不支持自动插入图表"
+      ]
+    },
+    {
+      "doc_type": "service_team",
+      "display_name": "服务团队",
+      "description": "服务团队/项目团队：填写拟派项目团队人员信息表，包括姓名、职务、职称、资格证书编号、社保证明等。适用于招标文件要求提供'项目负责人'、'技术负责人'、'项目组成员'等信息。注意：即使只要求1个人（如只要求项目负责人），也使用此DocType。常见关键词：项目负责人、项目经理、技术负责人、拟派人员、服务团队",
+      "category": "core_content",
+      "category_name": "核心内容类",
+      "requires": [],
+      "optional": [
+        "team_images"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提供拟派项目团队人员名单",
+        "需要提供项目负责人（或项目经理）的资格证书和简历",
+        "需要提供技术负责人的职称证书",
+        "需要附人员身份证复印件和社保证明",
+        "注意：即使招标文件只要求1个人（如只要求项目负责人），也属于此 DocType",
+        "常见关键词：项目负责人、项目经理、技术负责人、拟派人员、服务团队、项目组成员"
+      ],
+      "not_applicable_scenarios": [
+        "仅要求提供项目经理一人信息（此时应考虑简化版）"
+      ],
+      "input_schema_ref": "service_team_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "paragraph_compose",
+      "builder_available": true,
+      "limitations": [
+        "不支持动态行数超过模板行数（已通过row_extend解决）",
+        "人员头像照片当前不支持"
+      ]
+    },
+    {
+      "doc_type": "contract_deviation_table",
+      "display_name": "合同偏离表",
+      "description": "合同偏离表：逐条列出招标文件中的合同条款，标注投标人是否接受或提出偏离。每行包含条款编号、条款内容、响应情况、偏离说明。适用于招标文件包含合同草案且要求偏离表的情况",
+      "category": "deviation_tables",
+      "category_name": "偏离表类",
+      "requires": [],
+      "optional": [
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求填写合同偏离表（或称'合同条款偏离表'、'合同条款响应表'）",
+        "需要逐条标注对招标文件中合同条款的接受/偏离情况",
+        "商务条款（付款方式、违约责任等）的偏离声明"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "contract_deviation_table_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "p2p_response",
+      "display_name": "逐条响应",
+      "description": "逐条响应/点对点应答：对招标文件中的每一条技术或服务要求进行逐条详细响应。每条包含条款编号、要求描述、投标人如何满足该要求的详细说明。区别于 tech_deviation_table（只标注是否偏离，不展开详细应答）",
+      "category": "deviation_tables",
+      "category_name": "偏离表类",
+      "requires": [],
+      "optional": [
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求逐条响应技术要求（或称'点对点应答'、'技术需求逐条响应'）",
+        "需要对招标文件中的每一条技术要求做实质性回应",
+        "每条响应包含：条款编号+要求描述+投标人如何满足该要求",
+        "区别于 tech_deviation_table：p2p_response 是详细的逐条回应，不是简单的偏离标注"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "p2p_response_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "requirement_response_table",
+      "display_name": "需求响应表",
+      "description": "需求/商务/技术响应表：对招标文件的综合需求进行逐条响应的通用表格。比 p2p_response 更通用，可用于商务条款、一般性要求等非纯技术类条款的响应",
+      "category": "deviation_tables",
+      "category_name": "偏离表类",
+      "requires": [],
+      "optional": [
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求填写商务条款响应表",
+        "招标文件要求填写一般性需求响应表",
+        "需要对招标需求进行逐条响应（非纯技术类）",
+        "招标文件要求'逐条响应招标文件所有要求'"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "requirement_response_table_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "tech_deviation_table",
+      "display_name": "技术偏离表",
+      "description": "技术偏离表：逐条列出招标文件中的技术/服务需求条款，标注投标人是否偏离（完全响应/部分响应/偏离）。每行包含条款编号、招标要求、投标响应、偏离说明。区别于 p2p_response（更详细的逐条实质性应答）",
+      "category": "deviation_tables",
+      "category_name": "偏离表类",
+      "requires": [],
+      "optional": [
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求填写技术偏离表（或称'技术条款响应表'、'技术规格偏离表'）",
+        "需要逐条标注对招标文件中技术/服务需求条款的偏离情况",
+        "需要使用'完全响应/部分响应/偏离'等标准措辞"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "tech_deviation_table_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "bid_summary_table",
+      "display_name": "投标报价汇总表",
+      "description": "投标报价汇总表：汇总各标项/各分项报价的表格。注意：这是汇总表，不是详细报价表（详细报价表用 pricing_table）",
+      "category": "pricing",
+      "category_name": "报价类",
+      "requires": [
+        "bid_no",
+        "project_name"
+      ],
+      "optional": [
+        "residential_unit_price_no_tax",
+        "residential_unit_price_tax_included",
+        "other_real_estate_discount_rate",
+        "land_discount_rate"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交投标报价汇总表（或称'开标一览表'、'报价一览表'）",
+        "需要汇总各分项/各标项的报价",
+        "投标文件需要包含各分项报价的汇总信息"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "bid_summary_table_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "pricing_table",
+      "display_name": "报价表",
+      "description": "详细报价表/分项报价表：列出每项服务的详细报价，包括单价、数量、小计、费用构成明细等。区别于 bid_summary_table（汇总表），pricing_table 是详细的费用明细",
+      "category": "pricing",
+      "category_name": "报价类",
+      "requires": [],
+      "optional": [
+        "company_name",
+        "service_date"
+      ],
+      "applicable_scenarios": [
+        "招标文件要求提交详细报价表或分项报价明细",
+        "需要按服务项目/产品逐项列出单价、数量、总价",
+        "投标报价需要提供费用构成明细",
+        "区别于 bid_summary_table：pricing_table 是明细表，bid_summary_table 是汇总表"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "pricing_table_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": [
+        "价格计算依赖外部数据",
+        "不支持自动汇率转换"
+      ]
+    },
+    {
+      "doc_type": "attachment_placeholder",
+      "display_name": "附件占位符",
+      "description": "附件占位符：管理需要在指定位置插入的附件材料（如营业执照副本复印件、身份证复印件、保证金凭证等）。不生成内容，只指示附件插入位置",
+      "category": "other",
+      "category_name": "其他",
+      "requires": [],
+      "optional": [
+        "attachment_status"
+      ],
+      "applicable_scenarios": [
+        "招标文件明确列出需要提交的附件材料清单",
+        "需要在投标文件指定位置插入营业执照、身份证等复印件",
+        "招标文件附录中列出了附件格式要求"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "attachment_placeholder_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "attachment_compose",
+      "builder_available": true,
+      "limitations": []
+    },
+    {
+      "doc_type": "review_index",
+      "display_name": "评审索引",
+      "description": "评审索引表：帮助评标专家快速定位投标文件中各部分内容的索引表。通常位于投标文件开头，注明各评审项（资质、业绩、方案等）对应的页码或章节",
+      "category": "other",
+      "category_name": "其他",
+      "requires": [],
+      "optional": [],
+      "applicable_scenarios": [
+        "招标文件要求提供评审索引表（或称'评标索引'、'自查表'）",
+        "需要注明各项评审指标在投标文件中的对应位置",
+        "帮助评标专家快速定位关键信息"
+      ],
+      "not_applicable_scenarios": [],
+      "input_schema_ref": "review_index_schema",
+      "output_format": "内容填充 + 渲染指令",
+      "writer_type": "table_form",
+      "builder_available": true,
+      "limitations": []
+    }
+  ]
+}

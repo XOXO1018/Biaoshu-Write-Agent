@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "basic_info",
+  "type": "object",
+  "required": ["project_name", "bid_no"],
+  "properties": {
+    "project_name": {"type": "string", "minLength": 1},
+    "bid_no": {"type": "string", "minLength": 1},
+    "purchaser": {"type": "string"},
+    "deadline": {"type": "string"},
+    "budget": {"type": ["string", "number", "null"]},
+    "sign_date": {
+      "type": ["string", "object"],
+      "properties": {
+        "display_default": {"type": "string"}
+      }
+    },
+    "bond_amount": {"type": ["string", "number", "null"]},
+    "amount": {"type": ["string", "number", "null"]},
+    "amount_upper": {"type": "string"},
+    "contract_period": {"type": "string"}
+  }
+}

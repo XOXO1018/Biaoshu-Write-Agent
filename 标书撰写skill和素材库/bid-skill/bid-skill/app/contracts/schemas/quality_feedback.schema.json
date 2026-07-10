@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Quality Feedback Schema",
+  "description": "质量反馈数据结构，用于收集和分类管道运行后的缺陷",
+  "type": "object",
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "反馈收集时间"
+    },
+    "defect_type": {
+      "type": "string",
+      "enum": [
+        "formatting_error",
+        "missing_field",
+        "wrong_value",
+        "format_mismatch",
+        "other"
+      ],
+      "description": "缺陷类型"
+    },
+    "defect_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "该类型缺陷数量"
+    },
+    "suggestion": {
+      "type": "string",
+      "description": "改进建议"
+    },
+    "sample_defects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/DefectItem"
+      },
+      "description": "样本缺陷列表"
+    }
+  },
+  "required": ["timestamp", "defect_type", "defect_count", "suggestion"],
+  "definitions": {
+    "DefectItem": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["review_checklist", "semantic_review"],
+          "description": "缺陷来源"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["error", "warning", "info"],
+          "description": "严重程度"
+        },
+        "rule_name": {
+          "type": "string",
+          "description": "规则名称"
+        },
+        "description": {
+          "type": "string",
+          "description": "缺陷描述"
+        },
+        "message": {
+          "type": "string",
+          "description": "缺陷消息"
+        }
+      },
+      "required": ["source", "severity", "description"]
+    }
+  }
+}

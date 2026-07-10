@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_name": "测试项目-物业服务采购",
+    "bid_no": "TEST-2026-001",
+    "purchaser": "测试采购单位",
+    "deadline": "2026-07-31 09:30:00",
+    "budget": 5000000
+  },
+  "chapters": [
+    {
+      "chapter_no": "第一章",
+      "title": "招标公告",
+      "sections": [
+        {"section_id": "1.1", "title": "项目概况"},
+        {"section_id": "1.2", "title": "投标人资格要求"},
+        {"section_id": "1.3", "title": "时间安排"}
+      ]
+    },
+    {
+      "chapter_no": "第二章",
+      "title": "投标人须知",
+      "sections": [
+        {"section_id": "2.1", "title": "投标文件组成"},
+        {"section_id": "2.2", "title": "资质要求"},
+        {"section_id": "2.3", "title": "人员要求"}
+      ]
+    },
+    {
+      "chapter_no": "第三章",
+      "title": "评标办法",
+      "sections": [
+        {"section_id": "3.1", "title": "评分标准"},
+        {"section_id": "3.2", "title": "技术评分"},
+        {"section_id": "3.3", "title": "商务评分"}
+      ]
+    },
+    {
+      "chapter_no": "第四章",
+      "title": "技术要求",
+      "sections": [
+        {"section_id": "4.1", "title": "服务内容"},
+        {"section_id": "4.2", "title": "技术指标"},
+        {"section_id": "4.3", "title": "质量要求"}
+      ]
+    }
+  ],
+  "template_blocks": [
+    {"block_id": "blk-1", "title": "投标函", "doc_section": "letter_of_bid"},
+    {"block_id": "blk-2", "title": "法定代表人授权书", "doc_section": "authorization_letter"},
+    {"block_id": "blk-3", "title": "投标人基本情况表", "doc_section": "bidder_introduction"},
+    {"block_id": "blk-4", "title": "资质证书", "doc_section": "qualification_certificate"},
+    {"block_id": "blk-5", "title": "财务报告", "doc_section": "financial_report"},
+    {"block_id": "blk-6", "title": "类似业绩", "doc_section": "performance_cases"},
+    {"block_id": "blk-7", "title": "项目团队", "doc_section": "service_team"},
+    {"block_id": "blk-8", "title": "服务方案", "doc_section": "service_plan"},
+    {"block_id": "blk-9", "title": "报价表", "doc_section": "pricing_table"},
+    {"block_id": "blk-10", "title": "技术偏离表", "doc_section": "tech_deviation_table"}
+  ],
+  "template_tables": [
+    {"table_index": 0, "rows": [["项目名称", ""], ["投标人", ""], ["投标价格", ""]]},
+    {"table_index": 1, "rows": [["序号", "姓名", "职务", "证书"]]},
+    {"table_index": 2, "rows": [["序号", "项目名称", "合同金额", "完成时间"]]}
+  ],
+  "section_ranges": {
+    "sections": [
+      {"section_id": "s1", "title": "投标函", "start_paragraph_index": 0, "end_paragraph_index": 10},
+      {"section_id": "s2", "title": "授权书", "start_paragraph_index": 11, "end_paragraph_index": 20},
+      {"section_id": "s3", "title": "基本情况", "start_paragraph_index": 21, "end_paragraph_index": 30}
+    ]
+  }
+}

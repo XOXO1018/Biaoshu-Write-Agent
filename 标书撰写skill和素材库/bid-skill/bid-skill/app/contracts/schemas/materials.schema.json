@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "materials",
+  "type": "object",
+  "required": ["parse_run_id", "attachments"],
+  "properties": {
+    "parse_run_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string"},
+    "library_root": {"type": "string"},
+    "validation_summary": {"type": "object"},
+    "p2p_response": {"type": "object"},
+    "review_index": {"type": "object"},
+    "tech_deviation_table": {"type": "object"},
+    "contract_deviation_table": {"type": "object"},
+    "pricing_table": {"type": "object"},
+    "attachments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_license": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "legal_representative_id_front": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "legal_representative_id_back": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "authorized_representative_id_front": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "authorized_representative_id_back": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "authorized_representative_signature": {"type": "string"},
+        "authorized_representative_social_security_pages": {"type": "array", "items": {"type": "string"}},
+        "legal_representative_identity_pair": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+        "authorized_representative_identity_pair": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+        "qualification_certificate_pages": {"type": "array", "items": {"type": "string"}},
+        "iso_certifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["iso_code", "system_name", "cert_image", "verify_screenshots"],
+            "properties": {
+              "iso_code": {"type": "string", "pattern": "^ISO\\d+$"},
+              "system_name": {"type": "string"},
+              "cert_image": {"type": "string"},
+              "verify_screenshots": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "iso_certification_pages": {"type": "array", "items": {"type": "string"}},
+        "years_of_experience_pages": {"type": "array", "items": {"type": "string"}},
+        "credit_china_screenshot": {"type": "array", "items": {"type": "string"}},
+        "enterprise_credit_screenshot": {"type": "array", "items": {"type": "string"}},
+        "branch_certificates": {"type": "array", "items": {"type": "string"}},
+        "financial_report_2023_pages": {"type": "array", "items": {"type": "string"}},
+        "financial_report_2024_pages": {"type": "array", "items": {"type": "string"}},
+        "tax_credit_pages": {"type": "array", "items": {"type": "string"}},
+        "tax_credit_structured": {"type": "array", "items": {"type": "object"}},
+        "bank_account_info": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "bank_account_permit": {"type": "string"},
+        "bid_bond_deposit_receipt": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "performance_contract_pages": {
+          "type": "object",
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        },
+        "team_cert_pages": {
+          "type": "object",
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        },
+        "evaluation_report_samples": {"type": "array", "items": {"type": "string"}},
+        "social_security_pages": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "service_team": {"type": "object"},
+    "performance_cases": {"type": "object"},
+    "service_plan": {"type": "object"}
+  }
+}

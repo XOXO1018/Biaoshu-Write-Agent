@@ -1,0 +1,834 @@
+{
+  "execution_plan": {
+    "bid_items": [
+      {
+        "item_id": "响应文件",
+        "title": "响应文件",
+        "output_filename_prefix": "响应文件",
+        "sections": [
+          {
+            "section_id": "section-284",
+            "title": "第七章 响应文件格式",
+            "chapter_source": "第七章 响应文件格式",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "此章节为招标文件中的格式说明标题，投标人不需要在响应文件中重复本章节，属于招标方提供的指引。"
+          },
+          {
+            "section_id": "section-285",
+            "title": "2.1.2供应商的风险",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "招标方提示供应商风险的条款，投标人无需在响应文件中单独生成此内容。"
+          },
+          {
+            "section_id": "section-287",
+            "title": "2.1.3征集文件的澄清与修改",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "关于澄清与修改的说明，属于招标程序条款，投标人不需响应章节。"
+          },
+          {
+            "section_id": "section-291",
+            "title": "2.2响应文件",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "响应文件总体要求说明，投标人无需生成对应章节。"
+          },
+          {
+            "section_id": "section-292",
+            "title": "2.2.1响应文件的组成",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "响应文件组成说明，投标人无需生成此章节。"
+          },
+          {
+            "section_id": "block-293",
+            "title": "响应文件由第七章“响应文件格式”规定的内容和供应商所作的一切有效补充、修改和承诺等文件组成。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "响应文件组成的具体描述，属于须知条款，投标人不需响应。"
+          },
+          {
+            "section_id": "section-294",
+            "title": "2.2.2响应文件的语言及计量",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "语言和计量单位要求，投标人无需生成此章节。"
+          },
+          {
+            "section_id": "section-297",
+            "title": "2.2.3响应报价",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "报价原则说明，投标人不需单独生成此章节，实际报价表将根据响应文件格式提供。"
+          },
+          {
+            "section_id": "section-298",
+            "title": "2.2.3.1响应报价应按征集文件中相关附表格式填写。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "报价填写要求，具体格式在响应文件格式中提供，投标人不需生成此说明。"
+          },
+          {
+            "section_id": "block-299",
+            "title": "2.2.3.2响应文件只允许有一个报价，有选择的或有条件的报价将不予接受。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "报价唯一性要求，属于须知条款。"
+          },
+          {
+            "section_id": "block-300",
+            "title": "2.2.3.3对于本文件中未列明，而供应商认为必需的费用也需列入响应报价。在合同实施时，采购人将不予支付供应商没有列入的项目费用，并认为此项目的费用已包括在响应报价中。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "费用涵盖说明，投标人无需生成。"
+          },
+          {
+            "section_id": "section-302",
+            "title": "2.2.4响应有效期",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "有效期要求，投标人不需生成单独章节。"
+          },
+          {
+            "section_id": "section-306",
+            "title": "2.2.5响应保证金：本项目不收取响应保证金。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": "attachment_placeholder",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "已明确标注为 attachment_placeholder，且内容为保证金说明，可生成一个附件占位符，指示未收取保证金无需提供凭证。"
+          },
+          {
+            "section_id": "section-307",
+            "title": "2.2.6响应文件的编制要求",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "编制要求，属于须知说明，无需投标人生成章节。"
+          },
+          {
+            "section_id": "section-313",
+            "title": "2.2.7响应文件的递交、修改和撤回",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "递交程序说明，投标人无需生成此章节。"
+          },
+          {
+            "section_id": "section-320",
+            "title": "2.3截标",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "截标说明，投标人无需响应。"
+          },
+          {
+            "section_id": "section-321",
+            "title": "2.3.1截标准备",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "截标准备说明，投标人无需响应。"
+          },
+          {
+            "section_id": "section-325",
+            "title": "2.3.2截标程序",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "截标程序说明。"
+          },
+          {
+            "section_id": "section-326",
+            "title": "2.3.2.1供应商登录广西政府采购云平台进入截标大厅签到。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "截标操作步骤，投标人无需在响应文件中体现。"
+          },
+          {
+            "section_id": "section-329",
+            "title": "2.3.2.4供应商对报价进行确认（如有）。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "确认报价说明。"
+          },
+          {
+            "section_id": "section-330",
+            "title": "2.3.2.5截标结束。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "截标结束说明。"
+          },
+          {
+            "section_id": "section-332",
+            "title": "2.3.3演示",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "演示需求说明，投标人可能需准备演示，但响应文件中无需生成此章节。"
+          },
+          {
+            "section_id": "section-335",
+            "title": "2.4资格审查",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "资格审查总体说明，属于招标程序，投标人无需生成章节。"
+          },
+          {
+            "section_id": "block-336",
+            "title": "2.4.1本项目采用资格后审方法。截标结束后，征集人通过电子交易平台对供应商的资格进行线上审查。资格审查是根据法律法规和征集文件的规定，对供应商的基本资格条件、特定资格条件进行审查。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "资格后审办法说明。"
+          },
+          {
+            "section_id": "block-337",
+            "title": "2.4.2资格审查标准在第四章评审方法及标准中规定，符合资格审查标准要求的供应商即为资格审查合格。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "资格审查标准引用。"
+          },
+          {
+            "section_id": "block-340",
+            "title": "②审核内容：供应商企业信用信息真实承诺声明（格式见第六章）。北海市政府采购中心网站、北海市政府采购网 “政府采购严重违法失信行为记录名单”查询网页打印件并加盖公章；信用中国网“失信被执行人”及“重大税收违法案件当事人名单”和“政府采购严重违法失信行为记录名单”查询网页打印件并加盖公章。网页打印件须显示供应商名称以及查询结果、打印时间或查询时间。",
+            "chapter_source": "第四章 评审方法及标准",
+            "matched_doc_type": "enterprise_credit",
+            "confidence": 0.85,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "明确要求提供信用中国、政府采购网等查询网页打印件以及企业信用信息真实承诺声明，与 enterprise_credit 的适用场景（信用中国截图、政府采购网截图、纳税信用证明等）高度吻合。"
+          },
+          {
+            "section_id": "block-348",
+            "title": "3）信用信息查询记录和证据留存的具体方式：在响应文件中提供供应商企业信用信息真实承诺声明及上述查询渠道查询网页打印件，查询结果将作为政府采购活动档案留存。）",
+            "chapter_source": "第四章 评审方法及标准",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "具体操作说明，与前项重复，无需单独生成章节。"
+          },
+          {
+            "section_id": "block-349",
+            "title": "4）信用信息的使用规则：供应商如被列入失信被执行人、重大税收违法案件当事人名单、政府采购严重违法失信行为记录名单则资格审查不予通过，响应被否决。",
+            "chapter_source": "第四章 评审方法及标准",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "使用规则说明，投标人无需生成章节。"
+          },
+          {
+            "section_id": "block-350",
+            "title": "2.4.4供应商有下列情形之一的，资格审查不合格，作无效响应处理：",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "无效情形列举。"
+          },
+          {
+            "section_id": "section-351",
+            "title": "(1)不具备征集文件中规定的资格要求或资格条件的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "无效情形说明。"
+          },
+          {
+            "section_id": "block-352",
+            "title": "(2)响应文件缺少任何一项资格证明文件或不符合第四章评审方法及标准中资格审查标准规定的评审内容的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "无效情形说明。"
+          },
+          {
+            "section_id": "section-353",
+            "title": "(3)资格审查合格的供应商不足2家的，不得评审。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标情形说明。"
+          },
+          {
+            "section_id": "section-354",
+            "title": "2.5评审",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "评审程序说明。"
+          },
+          {
+            "section_id": "section-355",
+            "title": "2.5.1评审委员会及评审原则",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "评审原则说明。"
+          },
+          {
+            "section_id": "section-360",
+            "title": "2.5.2评审方法及依据",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "评审方法说明。"
+          },
+          {
+            "section_id": "section-363",
+            "title": "2.5.3评审程序",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "评审程序说明。"
+          },
+          {
+            "section_id": "section-364",
+            "title": "2.5.3.1符合性审查",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "符合性审查说明。"
+          },
+          {
+            "section_id": "block-365",
+            "title": "资格审查结束后，评审委员会对通过资格审查的供应商的响应文件进行报价、商务资信、技术等方面实质性内容进行符合性审查，符合性审查标准详见第四章评审方法及标准。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "审查流程说明。"
+          },
+          {
+            "section_id": "section-366",
+            "title": "2.5.3.2澄清、说明或补正",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "澄清程序说明。"
+          },
+          {
+            "section_id": "block-368",
+            "title": "（2）异常情况处理：如遇无法正常使用线上发送澄清函的情况，将以书面形式执行。以书面形式执行的情况下，评审委员会以书面形式要求供应商在规定时间内作出必要的澄清、说明或者补正。供应商的澄清、说明或者补正必须采用书面形式，并加盖公章或者由法定代表人或者其授权的代表签字。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "异常处理说明。"
+          },
+          {
+            "section_id": "section-369",
+            "title": "2.5.3.3报价修正",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "报价修正规则说明。"
+          },
+          {
+            "section_id": "section-370",
+            "title": "（1）报价出现前后不一致的，按照下列规定修正：",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "修正规则。"
+          },
+          {
+            "section_id": "block-371",
+            "title": "①响应文件中截标一览表（报价表）内容与响应文件中相应内容不一致的，以截标一览表（报价表）为准；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "修正规则。"
+          },
+          {
+            "section_id": "block-375",
+            "title": "同时出现两种以上不一致的，按照上述①-④顺序修正。修正后的报价按照上述“2.5.3.3澄清、说明或补正”的规定经供应商确认后产生约束力，供应商不确认的，其响应无效。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "修正规则说明。"
+          },
+          {
+            "section_id": "block-376",
+            "title": "（2）评审委员会认为供应商的报价明显低于其他通过符合性审查供应商的报价，有可能影响产品质量或者不能诚信履约的，应当要求其在合理的时间内提交相关书面证明材料；书面证明应当按照上述“2.5.3.3澄清、说明或补正”的规定提交。供应商未按规定提交或不能证明其报价合理性的，评审委员会应当将其作为无效响应处理。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "低价说明要求。"
+          },
+          {
+            "section_id": "block-377",
+            "title": "（3） 经供应商确认修正后的报价若超过采购预算金额或者最高限价，其响应文件作无效响应处理。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "报价超限处理。"
+          },
+          {
+            "section_id": "block-378",
+            "title": "（4）经供应产确认修正后的报价作为签订合同的依据，并以此报价计算价格分。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "报价确认说明。"
+          },
+          {
+            "section_id": "section-379",
+            "title": "2.5.3.4串通响应认定",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "串通认定规则说明。"
+          },
+          {
+            "section_id": "block-389",
+            "title": "④不同供应商的投标文件异常一致或投标报价呈规律性差异；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "串通认定情形。"
+          },
+          {
+            "section_id": "block-394",
+            "title": "③供应商之间协商报价、技术方案等投标文件或者响应文件的实质性内容；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "串通情形。"
+          },
+          {
+            "section_id": "block-396",
+            "title": "⑤供应商之间事先约定一致抬高或者压低投标报价，或者在招标项目中事先约定轮流以高价位或者低价位中标，或者事先约定由某一特定供应商中标，然后再参加投标；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "串通情形。"
+          },
+          {
+            "section_id": "section-400",
+            "title": "2.5.3.5响应无效认定",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "无效认定说明。"
+          },
+          {
+            "section_id": "section-405",
+            "title": "2.5.3.6比较与评价",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "比较与评价说明。"
+          },
+          {
+            "section_id": "section-411",
+            "title": "2.5.4确定入围供应商",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "入围确定说明。"
+          },
+          {
+            "section_id": "section-415",
+            "title": "2.5.5入围结果公告",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "结果公告说明。"
+          },
+          {
+            "section_id": "section-418",
+            "title": "2.5.6废标",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标条款说明。"
+          },
+          {
+            "section_id": "section-419",
+            "title": "2.5.6.1出现下列情形之一，将导致项目废标：",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标情形。"
+          },
+          {
+            "section_id": "section-421",
+            "title": "（2）出现影响采购公正的违法、违规行为的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标情形。"
+          },
+          {
+            "section_id": "section-422",
+            "title": "（3）供应商的报价均超过了最高限制单价，采购人不能支付的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标情形。"
+          },
+          {
+            "section_id": "section-423",
+            "title": "（4）因发生重大变故或采购任务取消的。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标情形。"
+          },
+          {
+            "section_id": "section-424",
+            "title": "2.5.6.2废标后征集人将发布废标公告通知供应商。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "废标通知说明。"
+          },
+          {
+            "section_id": "section-425",
+            "title": "2.6签订框架协议",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "协议签订说明。"
+          },
+          {
+            "section_id": "section-429",
+            "title": "2.7告知入围信息",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "入围信息告知。"
+          },
+          {
+            "section_id": "section-431",
+            "title": "2.8.入围供应商的清退和补充",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "清退机制说明。"
+          },
+          {
+            "section_id": "section-434",
+            "title": "（1）恶意串通谋取入围或者合同成交的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "清退情形。"
+          },
+          {
+            "section_id": "section-435",
+            "title": "（2）提供虚假材料谋取入围或者合同成交的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "清退情形。"
+          },
+          {
+            "section_id": "section-436",
+            "title": "（3）无正当理由拒不接受合同授予的；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "清退情形。"
+          },
+          {
+            "section_id": "section-439",
+            "title": "（6）框架协议约定的其他情形。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "清退情形。"
+          },
+          {
+            "section_id": "section-442",
+            "title": "2.9质疑和投诉",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑投诉程序说明。"
+          },
+          {
+            "section_id": "section-443",
+            "title": "2.9.1质疑",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑说明。"
+          },
+          {
+            "section_id": "section-444",
+            "title": "2.9.1.1质疑内容、时限",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑时限说明。"
+          },
+          {
+            "section_id": "section-447",
+            "title": "2.9.1.2质疑形式",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑形式说明。"
+          },
+          {
+            "section_id": "section-450",
+            "title": "（1）供应商的姓名或者名称、地址、邮编、联系人及联系电话；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑函要素。"
+          },
+          {
+            "section_id": "section-451",
+            "title": "（2）质疑项目的名称、编号；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑要素。"
+          },
+          {
+            "section_id": "section-452",
+            "title": "（3）具体、明确的质疑事项和与质疑事项相关的请求；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑要素。"
+          },
+          {
+            "section_id": "section-453",
+            "title": "（4）事实依据；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑要素。"
+          },
+          {
+            "section_id": "section-454",
+            "title": "（5）必要的法律依据；",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑要素。"
+          },
+          {
+            "section_id": "section-455",
+            "title": "（6）提出质疑的日期。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑要素。"
+          },
+          {
+            "section_id": "block-456",
+            "title": "供应商为自然人的，应当由本人签字；供应商为法人或者其他组织的，应当由法定代表人、主要负责人，或者其授权代表签字或者盖章，并加盖公章。",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "质疑函签署要求。"
+          },
+          {
+            "section_id": "section-457",
+            "title": "2.9.2投诉",
+            "chapter_source": "第三章 供应商须知",
+            "matched_doc_type": null,
+            "confidence": 0.0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "投诉程序说明。"
+          }
+        ],
+        "depends_on": []
+      }
+    ],
+    "capability_gaps": [
+      {
+        "inferred_name": "supplier_notice_clauses",
+        "section_source": "大部分 section-* / block-*",
+        "description": "招标文件供应商须知、评审程序、质疑投诉等章节均为招标方要求说明，不需要投标人提交对应内容，可全部跳过。",
+        "suggested_action": "no_action_needed"
+      },
+      {
+        "inferred_name": "response_formats_missing",
+        "section_source": "section-284",
+        "description": "第七章响应文件格式的具体文档清单未在模板中展开，系统无法识别需要生成的投标函、法定代表人授权书、承诺函、业绩表、服务方案等具体文件。",
+        "suggested_action": "new_builder_needed 或需人工提供完整响应文件格式列表，并使用系统现有Builder生成相应文档。"
+      },
+      {
+        "inferred_name": "credit_reference_attachment",
+        "section_source": "block-340 已部分匹配",
+        "description": "需要提供企业信用信息真实承诺声明具体格式（格式见第六章），系统当前仅匹配了 enterprise_credit，未单独生成承诺函（commitment_letter）。",
+        "suggested_action": "use_existing_builder_for_commitment_letter 或在 enterprise_credit 中嵌入承诺声明。"
+      }
+    ]
+  }
+}

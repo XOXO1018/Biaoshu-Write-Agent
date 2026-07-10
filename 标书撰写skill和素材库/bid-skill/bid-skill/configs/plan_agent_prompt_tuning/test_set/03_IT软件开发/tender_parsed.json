@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_name": "XX智慧政务OA系统建设项目",
+    "bid_no": "ZFCG-2026-00158",
+    "purchaser": "XX市大数据管理局",
+    "deadline": "2026-08-15 14:30:00",
+    "budget": 15000000
+  },
+  "chapters": [
+    {
+      "chapter_no": "第一章",
+      "title": "招标公告",
+      "sections": [
+        {"section_id": "sec-1-1", "title": "项目概况", "paragraphs": [{"text": "本项目建设XX市智慧政务OA系统，包含公文管理、会议管理、移动办公等功能模块，需提供3年运维服务。"}]},
+        {"section_id": "sec-1-2", "title": "投标人资格要求", "paragraphs": [{"text": "1.具有独立承担民事责任的能力；2.须持有软件企业认定证书；3.须通过信息安全等级保护三级测评；4.须提供近三年财务审计报告；5.近三年无重大违法记录。"}]},
+        {"section_id": "sec-1-3", "title": "投标保证金", "paragraphs": [{"text": "投标保证金金额：人民币壹拾伍万元整。须在投标截止时间前汇入指定账户，并提供退款账户信息。"}]}
+      ]
+    },
+    {
+      "chapter_no": "第二章",
+      "title": "投标人须知",
+      "sections": [
+        {"section_id": "sec-2-1", "title": "投标文件的组成", "paragraphs": [{"text": "投标文件应包含：投标函、法定代表人授权书、投标承诺函、诚信承诺书、投标人基本情况介绍、资质证书、管理体系认证证书、企业信用证明、从业年限证明、近三年财务报告、类似业绩案例、项目团队组成、技术方案、本地化服务方案、保密措施方案、详细报价表、技术偏离表、合同偏离表等。"}]},
+        {"section_id": "sec-2-2", "title": "关联企业投标限制", "paragraphs": [{"text": "法定代表人为同一人或者存在直接控股、管理关系的不同供应商，不得参加同一合同项下的采购活动。投标人应在投标文件中如实披露关联方信息。"}]}
+      ]
+    },
+    {
+      "chapter_no": "第三章",
+      "title": "评标办法",
+      "sections": [
+        {"section_id": "sec-3-1", "title": "综合评分标准", "paragraphs": [{"text": "采用综合评分法，总分100分。价格分10分，技术分60分，商务分30分。"}]},
+        {"section_id": "sec-3-2", "title": "技术评分细则", "paragraphs": [{"text": "1.信息系统设计方案（15分）：系统架构、功能模块、技术选型的合理性和先进性。2.项目实施及运维方案（15分）：开发实施计划、测试方案、运维保障。3.数据安全方案（10分）：数据加密、访问控制、审计日志、等保三级测评应对方案。4.项目团队配置（10分）：项目经理需持有PMP或信息系统项目管理师证书；技术负责人需具有5年以上软件开发经验。5.本地化服务（5分）：须在XX市设有或承诺设立运维服务团队。6.用户培训赋能方案（5分）。"}]},
+        {"section_id": "sec-3-3", "title": "商务评分细则", "paragraphs": [{"text": "1.类似业绩（15分）：每提供1个500万以上政务信息系统开发案例得3分，满分15分。2.企业资质（10分）：软件企业认定3分、信息安全等保三级测评资质3分、CMMI三级及以上认证2分、ISO9001认证2分。3.客户满意度（5分）：提供3份以上政务项目客户评价意见。4.从业年限：成立满3年得2分，每增加1年加0.5分，满分5分。"}]}
+      ]
+    },
+    {
+      "chapter_no": "第四章",
+      "title": "技术需求",
+      "sections": [
+        {"section_id": "sec-4-1", "title": "系统功能需求逐条响应", "paragraphs": [{"text": "投标人须对以下功能需求逐条响应，在投标文件中以'逐条响应表'形式提交：1.公文管理：拟稿、会签、签发、归档全流程闭环管理；2.会议管理：预约、通知、签到、纪要生成、决议跟踪；3.移动办公：支持iOS/Android双端移动审批和查阅；4.数据对接：与省级政务服务平台和市政府数据共享交换平台无缝对接；5.电子签章：支持国密算法的电子签章和电子归档。"}]},
+        {"section_id": "sec-4-2", "title": "技术偏离表", "paragraphs": [{"text": "投标人须填写技术偏离表，对第四章全部技术条款逐条标注响应情况（完全响应/部分响应/偏离）。"}]},
+        {"section_id": "sec-4-3", "title": "信息安全等级保护要求", "paragraphs": [{"text": "投标人须具备信息安全等级保护三级测评资质，并提供资质证明文件。如系统最终未通过等保三级测评，投标人应承担全部整改费用。"}]},
+        {"section_id": "sec-4-4", "title": "CMMI能力成熟度要求", "paragraphs": [{"text": "投标人须持有CMMI三级（含）以上认证证书，证明软件研发过程的规范化管理能力。"}]}
+      ]
+    }
+  ],
+  "template_blocks": [
+    {"block_id": "blk-cover", "title": "投标文件封面"},
+    {"block_id": "blk-review-idx", "title": "评审索引表"},
+    {"block_id": "blk-letter", "title": "投标函"},
+    {"block_id": "blk-auth", "title": "法定代表人授权书"},
+    {"block_id": "blk-commitment", "title": "投标承诺函"},
+    {"block_id": "blk-integrity", "title": "诚信承诺书"},
+    {"block_id": "blk-bond-acct", "title": "投标保证金退款账户信息"},
+    {"block_id": "blk-intro", "title": "投标人基本情况表"},
+    {"block_id": "blk-related-party", "title": "关联方披露表"},
+    {"block_id": "blk-qual", "title": "资质证书"},
+    {"block_id": "blk-mgmt-cert", "title": "管理体系认证证书"},
+    {"block_id": "blk-credit", "title": "企业信用信息"},
+    {"block_id": "blk-experience", "title": "从业年限证明"},
+    {"block_id": "blk-finance", "title": "近三年财务报告"},
+    {"block_id": "blk-perf", "title": "类似业绩案例"},
+    {"block_id": "blk-team", "title": "服务团队"},
+    {"block_id": "blk-plan", "title": "技术方案（信息系统设计+实施运维）"},
+    {"block_id": "blk-local-svc", "title": "本地化服务方案"},
+    {"block_id": "blk-confidential", "title": "保密措施及数据安全方案"},
+    {"block_id": "blk-customer", "title": "客户满意度评价"},
+    {"block_id": "blk-price-detail", "title": "详细报价表"},
+    {"block_id": "blk-tech-deviation", "title": "技术偏离表"},
+    {"block_id": "blk-contract-deviation", "title": "合同偏离表"},
+    {"block_id": "blk-p2p", "title": "系统功能需求逐条响应表"}
+  ],
+  "template_paragraphs": [],
+  "template_tables": [],
+  "section_ranges": {"sections": []}
+}

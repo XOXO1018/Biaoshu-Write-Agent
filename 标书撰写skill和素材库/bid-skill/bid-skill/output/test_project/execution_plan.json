@@ -1,0 +1,308 @@
+{
+  "execution_plan": {
+    "bid_items": [
+      {
+        "item_id": "标项一",
+        "title": "商务技术文件",
+        "output_filename_prefix": "商务技术文件-标项一",
+        "sections": [
+          {
+            "section_id": "blk-1",
+            "title": "投标函",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "letter_of_bid",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为投标函，与letter_of_bid完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-2",
+            "title": "法定代表人授权书",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "authorization_letter",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为法定代表人授权书，与authorization_letter完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-3",
+            "title": "投标人基本情况表",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "bidder_introduction",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为投标人基本情况表，与bidder_introduction完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-4",
+            "title": "资质证书",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "qualification_certificate",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为资质证书，与qualification_certificate完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-5",
+            "title": "财务报告",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "financial_report",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为财务报告，与financial_report完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-6",
+            "title": "类似业绩",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "performance_cases",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为类似业绩，与performance_cases完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-7",
+            "title": "项目团队",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "service_team",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为项目团队，与service_team完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-8",
+            "title": "服务方案",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "service_plan",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为服务方案，与service_plan完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-9",
+            "title": "报价表",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "pricing_table",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为报价表，与pricing_table完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "blk-10",
+            "title": "技术偏离表",
+            "chapter_source": "投标文件模板",
+            "matched_doc_type": "tech_deviation_table",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "投标文件模板中已明确标注为技术偏离表，与tech_deviation_table完全匹配，高置信度直接使用。"
+          },
+          {
+            "section_id": "ch1.1",
+            "title": "项目概况",
+            "chapter_source": "第一章 招标公告",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为招标公告中的项目概况说明，属于招标文件内容，不需要投标人提交对应章节，标记为跳过。"
+          },
+          {
+            "section_id": "ch1.2",
+            "title": "投标人资格要求",
+            "chapter_source": "第一章 招标公告",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为招标公告中的资格要求说明，属于招标文件内容，不需要投标人提交对应章节，标记为跳过。"
+          },
+          {
+            "section_id": "ch1.3",
+            "title": "时间安排",
+            "chapter_source": "第一章 招标公告",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为招标公告中的时间安排说明，属于招标文件内容，不需要投标人提交对应章节，标记为跳过。"
+          },
+          {
+            "section_id": "ch2.1",
+            "title": "投标文件组成",
+            "chapter_source": "第二章 投标人须知",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为投标人须知中关于投标文件组成的说明，属于招标文件内容，不需要投标人提交对应章节，标记为跳过。"
+          },
+          {
+            "section_id": "ch2.2",
+            "title": "资质要求",
+            "chapter_source": "第二章 投标人须知",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为投标人须知中的资质要求说明，属于招标文件内容，投标人通过资质证书等模板章节满足，此标题无需单独生成，标记为跳过。"
+          },
+          {
+            "section_id": "ch2.3",
+            "title": "人员要求",
+            "chapter_source": "第二章 投标人须知",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为投标人须知中的人员要求说明，属于招标文件内容，投标人通过项目团队等模板章节满足，此标题无需单独生成，标记为跳过。"
+          },
+          {
+            "section_id": "ch3.1",
+            "title": "评分标准",
+            "chapter_source": "第三章 评标办法",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为评标办法中的评分标准说明，属于招标文件内容，不需要投标人提交对应章节，标记为跳过。"
+          },
+          {
+            "section_id": "ch3.2",
+            "title": "技术评分",
+            "chapter_source": "第三章 评标办法",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为评标办法中的技术评分说明，属于招标文件内容，投标人通过服务方案等章节满足，此标题无需单独生成，标记为跳过。"
+          },
+          {
+            "section_id": "ch3.3",
+            "title": "商务评分",
+            "chapter_source": "第三章 评标办法",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为评标办法中的商务评分说明，属于招标文件内容，投标人通过业绩、人员等章节满足，此标题无需单独生成，标记为跳过。"
+          },
+          {
+            "section_id": "ch4.1",
+            "title": "服务内容",
+            "chapter_source": "第四章 技术要求",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为技术要求中的服务内容说明，属于招标文件内容，投标人通过服务方案等章节响应，此标题无需单独生成，标记为跳过。"
+          },
+          {
+            "section_id": "ch4.2",
+            "title": "技术指标",
+            "chapter_source": "第四章 技术要求",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为技术要求中的技术指标说明，属于招标文件内容，投标人通过技术偏离表等章节响应，此标题无需单独生成，标记为跳过。"
+          },
+          {
+            "section_id": "ch4.3",
+            "title": "质量要求",
+            "chapter_source": "第四章 技术要求",
+            "matched_doc_type": null,
+            "confidence": 0,
+            "action": "capability_gap",
+            "fallback_mode": "skip",
+            "reasoning": "该章节为技术要求中的质量要求说明，属于招标文件内容，投标人通过服务方案、质保承诺等章节响应，此标题无需单独生成，标记为跳过。"
+          }
+        ],
+        "depends_on": []
+      }
+    ],
+    "capability_gaps": [
+      {
+        "inferred_name": "项目概况",
+        "section_source": "ch1.1",
+        "description": "招标公告中的项目概况说明，无需投标人生成内容。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "投标人资格要求",
+        "section_source": "ch1.2",
+        "description": "招标公告中的资格要求说明，无需投标人生成内容。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "时间安排",
+        "section_source": "ch1.3",
+        "description": "招标公告中的时间安排说明，无需投标人生成内容。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "投标文件组成",
+        "section_source": "ch2.1",
+        "description": "投标人须知中的文件组成说明，无需投标人生成内容。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "资质要求",
+        "section_source": "ch2.2",
+        "description": "投标人须知中的资质要求说明，投标人通过资质证书等章节满足，无需单独生成章节。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "人员要求",
+        "section_source": "ch2.3",
+        "description": "投标人须知中的人员要求说明，投标人通过项目团队等章节满足，无需单独生成章节。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "评分标准",
+        "section_source": "ch3.1",
+        "description": "评标办法中的评分标准说明，无需投标人生成内容。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "技术评分",
+        "section_source": "ch3.2",
+        "description": "评标办法中的技术评分说明，投标人通过服务方案等章节满足，无需单独生成章节。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "商务评分",
+        "section_source": "ch3.3",
+        "description": "评标办法中的商务评分说明，投标人通过业绩、人员等章节满足，无需单独生成章节。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "服务内容",
+        "section_source": "ch4.1",
+        "description": "技术要求中的服务内容说明，投标人通过服务方案等章节响应，无需单独生成章节。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "技术指标",
+        "section_source": "ch4.2",
+        "description": "技术要求中的技术指标说明，投标人通过技术偏离表等章节响应，无需单独生成章节。",
+        "suggested_action": "skip"
+      },
+      {
+        "inferred_name": "质量要求",
+        "section_source": "ch4.3",
+        "description": "技术要求中的质量要求说明，投标人通过服务方案等章节响应，无需单独生成章节。",
+        "suggested_action": "skip"
+      }
+    ]
+  }
+}

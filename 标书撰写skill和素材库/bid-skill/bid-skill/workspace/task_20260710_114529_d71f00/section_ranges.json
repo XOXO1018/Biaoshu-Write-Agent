@@ -1,0 +1,638 @@
+{
+  "parse_run_id": "dcda0c26bd75_20260710114531",
+  "source_path": "D:\\微信\\聊天文件\\xwechat_files\\wxid_5gj5pdx96ztt22_f18f\\msg\\file\\2026-07\\标书撰写skill和素材库\\标书撰写skill和素材库\\bid-skill\\bid-skill\\workspace\\task_20260710_114529_d71f00\\2026年度北海市土地及地上物评估服务框架协议采购项目征集文件（定稿）.docx",
+  "sections": [
+    {
+      "section_id": "section-284",
+      "title": "第七章 响应文件格式",
+      "start_paragraph_index": 284,
+      "end_paragraph_index": 284,
+      "next_section_start_index": 285,
+      "preferred_anchor_index": 284
+    },
+    {
+      "section_id": "section-285",
+      "title": "2.1.2供应商的风险",
+      "start_paragraph_index": 285,
+      "end_paragraph_index": 286,
+      "next_section_start_index": 287,
+      "preferred_anchor_index": 286
+    },
+    {
+      "section_id": "section-287",
+      "title": "2.1.3征集文件的澄清与修改",
+      "start_paragraph_index": 287,
+      "end_paragraph_index": 290,
+      "next_section_start_index": 291,
+      "preferred_anchor_index": 290
+    },
+    {
+      "section_id": "section-291",
+      "title": "2.2响应文件",
+      "start_paragraph_index": 291,
+      "end_paragraph_index": 291,
+      "next_section_start_index": 292,
+      "preferred_anchor_index": 291
+    },
+    {
+      "section_id": "section-292",
+      "title": "2.2.1响应文件的组成",
+      "start_paragraph_index": 292,
+      "end_paragraph_index": 293,
+      "next_section_start_index": 294,
+      "preferred_anchor_index": 293
+    },
+    {
+      "section_id": "section-294",
+      "title": "2.2.2响应文件的语言及计量",
+      "start_paragraph_index": 294,
+      "end_paragraph_index": 296,
+      "next_section_start_index": 297,
+      "preferred_anchor_index": 296
+    },
+    {
+      "section_id": "section-297",
+      "title": "2.2.3响应报价",
+      "start_paragraph_index": 297,
+      "end_paragraph_index": 297,
+      "next_section_start_index": 298,
+      "preferred_anchor_index": 297
+    },
+    {
+      "section_id": "section-298",
+      "title": "2.2.3.1响应报价应按征集文件中相关附表格式填写。",
+      "start_paragraph_index": 298,
+      "end_paragraph_index": 301,
+      "next_section_start_index": 302,
+      "preferred_anchor_index": 301
+    },
+    {
+      "section_id": "section-302",
+      "title": "2.2.4响应有效期",
+      "start_paragraph_index": 302,
+      "end_paragraph_index": 305,
+      "next_section_start_index": 306,
+      "preferred_anchor_index": 305
+    },
+    {
+      "section_id": "section-306",
+      "title": "2.2.5响应保证金：本项目不收取响应保证金。",
+      "start_paragraph_index": 306,
+      "end_paragraph_index": 306,
+      "next_section_start_index": 307,
+      "preferred_anchor_index": 306
+    },
+    {
+      "section_id": "section-307",
+      "title": "2.2.6响应文件的编制要求",
+      "start_paragraph_index": 307,
+      "end_paragraph_index": 312,
+      "next_section_start_index": 313,
+      "preferred_anchor_index": 312
+    },
+    {
+      "section_id": "section-313",
+      "title": "2.2.7响应文件的递交、修改和撤回",
+      "start_paragraph_index": 313,
+      "end_paragraph_index": 319,
+      "next_section_start_index": 320,
+      "preferred_anchor_index": 319
+    },
+    {
+      "section_id": "section-320",
+      "title": "2.3截标",
+      "start_paragraph_index": 320,
+      "end_paragraph_index": 320,
+      "next_section_start_index": 321,
+      "preferred_anchor_index": 320
+    },
+    {
+      "section_id": "section-321",
+      "title": "2.3.1截标准备",
+      "start_paragraph_index": 321,
+      "end_paragraph_index": 324,
+      "next_section_start_index": 325,
+      "preferred_anchor_index": 324
+    },
+    {
+      "section_id": "section-325",
+      "title": "2.3.2截标程序",
+      "start_paragraph_index": 325,
+      "end_paragraph_index": 325,
+      "next_section_start_index": 326,
+      "preferred_anchor_index": 325
+    },
+    {
+      "section_id": "section-326",
+      "title": "2.3.2.1供应商登录广西政府采购云平台进入截标大厅签到。",
+      "start_paragraph_index": 326,
+      "end_paragraph_index": 328,
+      "next_section_start_index": 329,
+      "preferred_anchor_index": 328
+    },
+    {
+      "section_id": "section-329",
+      "title": "2.3.2.4供应商对报价进行确认（如有）。",
+      "start_paragraph_index": 329,
+      "end_paragraph_index": 329,
+      "next_section_start_index": 330,
+      "preferred_anchor_index": 329
+    },
+    {
+      "section_id": "section-330",
+      "title": "2.3.2.5截标结束。",
+      "start_paragraph_index": 330,
+      "end_paragraph_index": 331,
+      "next_section_start_index": 332,
+      "preferred_anchor_index": 331
+    },
+    {
+      "section_id": "section-332",
+      "title": "2.3.3演示",
+      "start_paragraph_index": 332,
+      "end_paragraph_index": 334,
+      "next_section_start_index": 335,
+      "preferred_anchor_index": 334
+    },
+    {
+      "section_id": "section-335",
+      "title": "2.4资格审查",
+      "start_paragraph_index": 335,
+      "end_paragraph_index": 350,
+      "next_section_start_index": 351,
+      "preferred_anchor_index": 350
+    },
+    {
+      "section_id": "section-351",
+      "title": "(1)不具备征集文件中规定的资格要求或资格条件的；",
+      "start_paragraph_index": 351,
+      "end_paragraph_index": 352,
+      "next_section_start_index": 353,
+      "preferred_anchor_index": 352
+    },
+    {
+      "section_id": "section-353",
+      "title": "(3)资格审查合格的供应商不足2家的，不得评审。",
+      "start_paragraph_index": 353,
+      "end_paragraph_index": 353,
+      "next_section_start_index": 354,
+      "preferred_anchor_index": 353
+    },
+    {
+      "section_id": "section-354",
+      "title": "2.5评审",
+      "start_paragraph_index": 354,
+      "end_paragraph_index": 354,
+      "next_section_start_index": 355,
+      "preferred_anchor_index": 354
+    },
+    {
+      "section_id": "section-355",
+      "title": "2.5.1评审委员会及评审原则",
+      "start_paragraph_index": 355,
+      "end_paragraph_index": 359,
+      "next_section_start_index": 360,
+      "preferred_anchor_index": 359
+    },
+    {
+      "section_id": "section-360",
+      "title": "2.5.2评审方法及依据",
+      "start_paragraph_index": 360,
+      "end_paragraph_index": 362,
+      "next_section_start_index": 363,
+      "preferred_anchor_index": 362
+    },
+    {
+      "section_id": "section-363",
+      "title": "2.5.3评审程序",
+      "start_paragraph_index": 363,
+      "end_paragraph_index": 363,
+      "next_section_start_index": 364,
+      "preferred_anchor_index": 363
+    },
+    {
+      "section_id": "section-364",
+      "title": "2.5.3.1符合性审查",
+      "start_paragraph_index": 364,
+      "end_paragraph_index": 365,
+      "next_section_start_index": 366,
+      "preferred_anchor_index": 365
+    },
+    {
+      "section_id": "section-366",
+      "title": "2.5.3.2澄清、说明或补正",
+      "start_paragraph_index": 366,
+      "end_paragraph_index": 368,
+      "next_section_start_index": 369,
+      "preferred_anchor_index": 368
+    },
+    {
+      "section_id": "section-369",
+      "title": "2.5.3.3报价修正",
+      "start_paragraph_index": 369,
+      "end_paragraph_index": 369,
+      "next_section_start_index": 370,
+      "preferred_anchor_index": 369
+    },
+    {
+      "section_id": "section-370",
+      "title": "（1）报价出现前后不一致的，按照下列规定修正：",
+      "start_paragraph_index": 370,
+      "end_paragraph_index": 378,
+      "next_section_start_index": 379,
+      "preferred_anchor_index": 378
+    },
+    {
+      "section_id": "section-379",
+      "title": "2.5.3.4串通响应认定",
+      "start_paragraph_index": 379,
+      "end_paragraph_index": 399,
+      "next_section_start_index": 400,
+      "preferred_anchor_index": 399
+    },
+    {
+      "section_id": "section-400",
+      "title": "2.5.3.5响应无效认定",
+      "start_paragraph_index": 400,
+      "end_paragraph_index": 404,
+      "next_section_start_index": 405,
+      "preferred_anchor_index": 404
+    },
+    {
+      "section_id": "section-405",
+      "title": "2.5.3.6比较与评价",
+      "start_paragraph_index": 405,
+      "end_paragraph_index": 410,
+      "next_section_start_index": 411,
+      "preferred_anchor_index": 410
+    },
+    {
+      "section_id": "section-411",
+      "title": "2.5.4确定入围供应商",
+      "start_paragraph_index": 411,
+      "end_paragraph_index": 414,
+      "next_section_start_index": 415,
+      "preferred_anchor_index": 414
+    },
+    {
+      "section_id": "section-415",
+      "title": "2.5.5入围结果公告",
+      "start_paragraph_index": 415,
+      "end_paragraph_index": 417,
+      "next_section_start_index": 418,
+      "preferred_anchor_index": 417
+    },
+    {
+      "section_id": "section-418",
+      "title": "2.5.6废标",
+      "start_paragraph_index": 418,
+      "end_paragraph_index": 418,
+      "next_section_start_index": 419,
+      "preferred_anchor_index": 418
+    },
+    {
+      "section_id": "section-419",
+      "title": "2.5.6.1出现下列情形之一，将导致项目废标：",
+      "start_paragraph_index": 419,
+      "end_paragraph_index": 420,
+      "next_section_start_index": 421,
+      "preferred_anchor_index": 420
+    },
+    {
+      "section_id": "section-421",
+      "title": "（2）出现影响采购公正的违法、违规行为的；",
+      "start_paragraph_index": 421,
+      "end_paragraph_index": 421,
+      "next_section_start_index": 422,
+      "preferred_anchor_index": 421
+    },
+    {
+      "section_id": "section-422",
+      "title": "（3）供应商的报价均超过了最高限制单价，采购人不能支付的；",
+      "start_paragraph_index": 422,
+      "end_paragraph_index": 422,
+      "next_section_start_index": 423,
+      "preferred_anchor_index": 422
+    },
+    {
+      "section_id": "section-423",
+      "title": "（4）因发生重大变故或采购任务取消的。",
+      "start_paragraph_index": 423,
+      "end_paragraph_index": 423,
+      "next_section_start_index": 424,
+      "preferred_anchor_index": 423
+    },
+    {
+      "section_id": "section-424",
+      "title": "2.5.6.2废标后征集人将发布废标公告通知供应商。",
+      "start_paragraph_index": 424,
+      "end_paragraph_index": 424,
+      "next_section_start_index": 425,
+      "preferred_anchor_index": 424
+    },
+    {
+      "section_id": "section-425",
+      "title": "2.6签订框架协议",
+      "start_paragraph_index": 425,
+      "end_paragraph_index": 428,
+      "next_section_start_index": 429,
+      "preferred_anchor_index": 426
+    },
+    {
+      "section_id": "section-429",
+      "title": "2.7告知入围信息",
+      "start_paragraph_index": 429,
+      "end_paragraph_index": 430,
+      "next_section_start_index": 431,
+      "preferred_anchor_index": 430
+    },
+    {
+      "section_id": "section-431",
+      "title": "2.8.入围供应商的清退和补充",
+      "start_paragraph_index": 431,
+      "end_paragraph_index": 433,
+      "next_section_start_index": 434,
+      "preferred_anchor_index": 433
+    },
+    {
+      "section_id": "section-434",
+      "title": "（1）恶意串通谋取入围或者合同成交的；",
+      "start_paragraph_index": 434,
+      "end_paragraph_index": 434,
+      "next_section_start_index": 435,
+      "preferred_anchor_index": 434
+    },
+    {
+      "section_id": "section-435",
+      "title": "（2）提供虚假材料谋取入围或者合同成交的；",
+      "start_paragraph_index": 435,
+      "end_paragraph_index": 435,
+      "next_section_start_index": 436,
+      "preferred_anchor_index": 435
+    },
+    {
+      "section_id": "section-436",
+      "title": "（3）无正当理由拒不接受合同授予的；",
+      "start_paragraph_index": 436,
+      "end_paragraph_index": 438,
+      "next_section_start_index": 439,
+      "preferred_anchor_index": 438
+    },
+    {
+      "section_id": "section-439",
+      "title": "（6）框架协议约定的其他情形。",
+      "start_paragraph_index": 439,
+      "end_paragraph_index": 441,
+      "next_section_start_index": 442,
+      "preferred_anchor_index": 441
+    },
+    {
+      "section_id": "section-442",
+      "title": "2.9质疑和投诉",
+      "start_paragraph_index": 442,
+      "end_paragraph_index": 442,
+      "next_section_start_index": 443,
+      "preferred_anchor_index": 442
+    },
+    {
+      "section_id": "section-443",
+      "title": "2.9.1质疑",
+      "start_paragraph_index": 443,
+      "end_paragraph_index": 443,
+      "next_section_start_index": 444,
+      "preferred_anchor_index": 443
+    },
+    {
+      "section_id": "section-444",
+      "title": "2.9.1.1质疑内容、时限",
+      "start_paragraph_index": 444,
+      "end_paragraph_index": 446,
+      "next_section_start_index": 447,
+      "preferred_anchor_index": 446
+    },
+    {
+      "section_id": "section-447",
+      "title": "2.9.1.2质疑形式",
+      "start_paragraph_index": 447,
+      "end_paragraph_index": 449,
+      "next_section_start_index": 450,
+      "preferred_anchor_index": 449
+    },
+    {
+      "section_id": "section-450",
+      "title": "（1）供应商的姓名或者名称、地址、邮编、联系人及联系电话；",
+      "start_paragraph_index": 450,
+      "end_paragraph_index": 450,
+      "next_section_start_index": 451,
+      "preferred_anchor_index": 450
+    },
+    {
+      "section_id": "section-451",
+      "title": "（2）质疑项目的名称、编号；",
+      "start_paragraph_index": 451,
+      "end_paragraph_index": 451,
+      "next_section_start_index": 452,
+      "preferred_anchor_index": 451
+    },
+    {
+      "section_id": "section-452",
+      "title": "（3）具体、明确的质疑事项和与质疑事项相关的请求；",
+      "start_paragraph_index": 452,
+      "end_paragraph_index": 452,
+      "next_section_start_index": 453,
+      "preferred_anchor_index": 452
+    },
+    {
+      "section_id": "section-453",
+      "title": "（4）事实依据；",
+      "start_paragraph_index": 453,
+      "end_paragraph_index": 453,
+      "next_section_start_index": 454,
+      "preferred_anchor_index": 453
+    },
+    {
+      "section_id": "section-454",
+      "title": "（5）必要的法律依据；",
+      "start_paragraph_index": 454,
+      "end_paragraph_index": 454,
+      "next_section_start_index": 455,
+      "preferred_anchor_index": 454
+    },
+    {
+      "section_id": "section-455",
+      "title": "（6）提出质疑的日期。",
+      "start_paragraph_index": 455,
+      "end_paragraph_index": 456,
+      "next_section_start_index": 457,
+      "preferred_anchor_index": 456
+    },
+    {
+      "section_id": "section-457",
+      "title": "2.9.2投诉",
+      "start_paragraph_index": 457,
+      "end_paragraph_index": 459,
+      "next_section_start_index": 460,
+      "preferred_anchor_index": 459
+    },
+    {
+      "section_id": "section-460",
+      "title": "2.10促进中小企业发展政策",
+      "start_paragraph_index": 460,
+      "end_paragraph_index": 465,
+      "next_section_start_index": 466,
+      "preferred_anchor_index": 465
+    },
+    {
+      "section_id": "section-466",
+      "title": "2.10.4中小企业定义",
+      "start_paragraph_index": 466,
+      "end_paragraph_index": 475,
+      "next_section_start_index": 476,
+      "preferred_anchor_index": 475
+    },
+    {
+      "section_id": "section-476",
+      "title": "2.10.4.4视同中小企业情形",
+      "start_paragraph_index": 476,
+      "end_paragraph_index": 476,
+      "next_section_start_index": 477,
+      "preferred_anchor_index": 476
+    },
+    {
+      "section_id": "section-477",
+      "title": "（1）符合中小企业划分标准的个体工商户，视同中小企业。",
+      "start_paragraph_index": 477,
+      "end_paragraph_index": 481,
+      "next_section_start_index": 482,
+      "preferred_anchor_index": 481
+    },
+    {
+      "section_id": "section-482",
+      "title": "3.1确定成交供应商",
+      "start_paragraph_index": 482,
+      "end_paragraph_index": 483,
+      "next_section_start_index": 484,
+      "preferred_anchor_index": 483
+    },
+    {
+      "section_id": "section-484",
+      "title": "3.2成交结果公告",
+      "start_paragraph_index": 484,
+      "end_paragraph_index": 485,
+      "next_section_start_index": 486,
+      "preferred_anchor_index": 485
+    },
+    {
+      "section_id": "section-486",
+      "title": "3.3合同",
+      "start_paragraph_index": 486,
+      "end_paragraph_index": 486,
+      "next_section_start_index": 487,
+      "preferred_anchor_index": 486
+    },
+    {
+      "section_id": "section-487",
+      "title": "3.3.1合同授予标准",
+      "start_paragraph_index": 487,
+      "end_paragraph_index": 489,
+      "next_section_start_index": 490,
+      "preferred_anchor_index": 489
+    },
+    {
+      "section_id": "section-490",
+      "title": "3.3.2签订合同",
+      "start_paragraph_index": 490,
+      "end_paragraph_index": 492,
+      "next_section_start_index": 493,
+      "preferred_anchor_index": 492
+    },
+    {
+      "section_id": "section-493",
+      "title": "3.3.3履行合同",
+      "start_paragraph_index": 493,
+      "end_paragraph_index": 495,
+      "next_section_start_index": 496,
+      "preferred_anchor_index": 495
+    },
+    {
+      "section_id": "section-496",
+      "title": "3.3.4履约验收",
+      "start_paragraph_index": 496,
+      "end_paragraph_index": 500,
+      "next_section_start_index": 501,
+      "preferred_anchor_index": 500
+    },
+    {
+      "section_id": "section-501",
+      "title": "3.4.用户反馈及评价机制",
+      "start_paragraph_index": 501,
+      "end_paragraph_index": 505,
+      "next_section_start_index": 506,
+      "preferred_anchor_index": 505
+    },
+    {
+      "section_id": "section-506",
+      "title": "（1）电子交易平台发生故障而无法登录访问的；",
+      "start_paragraph_index": 506,
+      "end_paragraph_index": 506,
+      "next_section_start_index": 507,
+      "preferred_anchor_index": 506
+    },
+    {
+      "section_id": "section-507",
+      "title": "（2）电子交易平台应用或数据库出现错误，不能进行正常操作的；",
+      "start_paragraph_index": 507,
+      "end_paragraph_index": 507,
+      "next_section_start_index": 508,
+      "preferred_anchor_index": 507
+    },
+    {
+      "section_id": "section-508",
+      "title": "（3）电子交易平台发现严重安全漏洞，有潜在泄密危险的；",
+      "start_paragraph_index": 508,
+      "end_paragraph_index": 508,
+      "next_section_start_index": 509,
+      "preferred_anchor_index": 508
+    },
+    {
+      "section_id": "section-509",
+      "title": "（4）病毒发作导致不能进行正常操作的；",
+      "start_paragraph_index": 509,
+      "end_paragraph_index": 509,
+      "next_section_start_index": 510,
+      "preferred_anchor_index": 509
+    },
+    {
+      "section_id": "section-510",
+      "title": "（4）其他无法保证电子交易的公平、公正和安全的情况。",
+      "start_paragraph_index": 510,
+      "end_paragraph_index": 511,
+      "next_section_start_index": 512,
+      "preferred_anchor_index": 511
+    },
+    {
+      "section_id": "section-512",
+      "title": "4.3本项目的附件及图纸详见供应商须知前附表。",
+      "start_paragraph_index": 512,
+      "end_paragraph_index": 512,
+      "next_section_start_index": 513,
+      "preferred_anchor_index": 512
+    },
+    {
+      "section_id": "section-513",
+      "title": "4.4本项目的其他事项详见供应商须知前附表。",
+      "start_paragraph_index": 513,
+      "end_paragraph_index": 515,
+      "next_section_start_index": 516,
+      "preferred_anchor_index": 515
+    },
+    {
+      "section_id": "section-516",
+      "title": "5.2本征集文件是根据国家有关法律及有关政策、法规和参照国际惯例编制，解释权属采购代理机构。",
+      "start_paragraph_index": 516,
+      "end_paragraph_index": 529,
+      "next_section_start_index": null,
+      "preferred_anchor_index": 517
+    }
+  ]
+}

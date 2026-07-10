@@ -1,0 +1,85 @@
+{
+  "$schema": "需求规格书模板 — Claude 逐章阅读招标文件后按此格式输出",
+
+  "project_info": {
+    "name": "项目名称",
+    "bid_no": "招标编号",
+    "deadline": "投标截止时间",
+    "purchaser": "招标人",
+    "budget": "预算金额（如有）",
+    "packages": ["包件列表"]
+  },
+
+  "qualification_requirements": [
+    {
+      "id": "Q1",
+      "requirement": "资质要求描述",
+      "source": "出处（章节+条款）",
+      "source_text_exact": "原文精确引用",
+      "evidence_needed": "需要什么证明材料",
+      "scoring_related": true,
+      "scoring_note": "关联评分说明（如有）"
+    }
+  ],
+
+  "scoring_matrix": [
+    {
+      "id": "S1",
+      "category": "技术评分 / 商务评分 / 价格评分",
+      "item": "评分项名称",
+      "max_score": 5,
+      "rule": "计分规则原文",
+      "required_evidence": "需要什么证明材料",
+      "related_section": "对应标书的哪个 section",
+      "time_constraint": "时间范围要求（如有）",
+      "quantity_constraint": "数量要求（如有）"
+    }
+  ],
+
+  "invalid_bid_conditions": [
+    {
+      "id": "R1",
+      "condition": "触发条件",
+      "severity": "fatal / warning",
+      "source": "出处",
+      "source_text_exact": "原文精确引用",
+      "our_action": "passed / needs_check / at_risk"
+    }
+  ],
+
+  "format_requirements": {
+    "paper_size": "A4",
+    "binding": "胶装",
+    "copies": "正本1份，副本X份",
+    "seal_requirement": "每页加盖投标人电子印章",
+    "font": "招标文件规定的字体（如有）",
+    "other": ["其他格式要求"]
+  },
+
+  "section_requirements": [
+    {
+      "section_id": "section-xxx",
+      "title": "section 标题",
+      "type": "fixed_form / content_compose / evidence_attach / table_fill",
+      "requirements": ["具体要求列表"],
+      "scoring_link": ["关联的评分项 ID"],
+      "tailoring_hint": "应侧重什么内容",
+      "evidence_list": ["需要附的证明材料"]
+    }
+  ],
+
+  "cross_references_resolved": [
+    {
+      "reference_text": "原文中的引用",
+      "resolved_to": "解析后的完整内容"
+    }
+  ],
+
+  "ambiguities": [
+    {
+      "description": "歧义描述",
+      "possible_interpretations": ["理解A", "理解B"],
+      "recommendation": "建议采用哪个理解"
+    }
+  ]
+}

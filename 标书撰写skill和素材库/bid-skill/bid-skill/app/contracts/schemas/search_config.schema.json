@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search_config",
+  "type": "object",
+  "required": ["parse_run_id", "section_material_mapping"],
+  "properties": {
+    "parse_run_id": {"type": "string", "minLength": 1},
+    "search_summary": {"type": ["object", "string"]},
+    "search_strategies": {"type": "object"},
+    "section_material_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id"],
+        "properties": {
+          "section_id": {"type": "string", "minLength": 1},
+          "material_field": {"type": "string"},
+          "material_fields": {"type": "array", "items": {"type": "string"}},
+          "mode": {"type": "string", "enum": ["evidence_attach", "content_compose", "text_replace", "docx_merge", "skip"]},
+          "search_strategy": {"type": "string"}
+        }
+      }
+    }
+  }
+}

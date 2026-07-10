@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "body_font": "宋体",
+    "heading_font": "黑体",
+    "heading_size_pt": 16,
+    "body_size_pt": 14,
+    "body_size_small_pt": 12,
+    "line_spacing": 1.5,
+    "margin_top_cm": 2.54,
+    "margin_bottom_cm": 2.54,
+    "margin_left_cm": 3.17,
+    "margin_right_cm": 3.17,
+    "paper_width_cm": 21.0,
+    "paper_height_cm": 29.7
+  },
+  "heading_levels": {
+    "1": {"font": "黑体", "size_pt": 16, "bold": true},
+    "2": {"font": "黑体", "size_pt": 15, "bold": true},
+    "3": {"font": "黑体", "size_pt": 14, "bold": true}
+  }
+}

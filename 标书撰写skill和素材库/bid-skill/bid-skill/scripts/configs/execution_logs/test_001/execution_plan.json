@@ -1,0 +1,125 @@
+{
+  "execution_plan": {
+    "bid_items": [
+      {
+        "item_id": "商务技术文件",
+        "title": "商务技术文件-标项一",
+        "output_filename_prefix": "商务技术文件-标项一",
+        "sections": [
+          {
+            "section_id": "s1",
+            "title": "投标函",
+            "chapter_source": "第一章",
+            "matched_doc_type": "letter_of_bid",
+            "confidence": 0.95,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提交投标函，与 letter_of_bid DocType 语义一致"
+          },
+          {
+            "section_id": "s2",
+            "title": "法定代表人授权书",
+            "chapter_source": "第一章",
+            "matched_doc_type": "authorization_letter",
+            "confidence": 0.92,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提交法定代表人授权书，与 authorization_letter DocType 语义一致"
+          },
+          {
+            "section_id": "s3",
+            "title": "投标人基本情况表",
+            "chapter_source": "第二章",
+            "matched_doc_type": "bidder_introduction",
+            "confidence": 0.88,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求介绍投标人基本情况，与 bidder_introduction DocType 部分匹配"
+          },
+          {
+            "section_id": "s4",
+            "title": "资质证书",
+            "chapter_source": "第二章",
+            "matched_doc_type": "qualification_certificate",
+            "confidence": 0.9,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提供资质证书，与 qualification_certificate DocType 语义一致"
+          },
+          {
+            "section_id": "s5",
+            "title": "财务报告",
+            "chapter_source": "第二章",
+            "matched_doc_type": "financial_report",
+            "confidence": 0.85,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提供财务报告，与 financial_report DocType 部分匹配"
+          },
+          {
+            "section_id": "s6",
+            "title": "类似业绩",
+            "chapter_source": "第三章",
+            "matched_doc_type": "performance_cases",
+            "confidence": 0.93,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提供类似业绩，与 performance_cases DocType 语义一致"
+          },
+          {
+            "section_id": "s7",
+            "title": "项目团队",
+            "chapter_source": "第二章",
+            "matched_doc_type": "service_team",
+            "confidence": 0.91,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提供项目团队人员，与 service_team DocType 语义一致"
+          },
+          {
+            "section_id": "s8",
+            "title": "服务方案",
+            "chapter_source": "第四章",
+            "matched_doc_type": "service_plan",
+            "confidence": 0.89,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提交服务方案，与 service_plan DocType 部分匹配"
+          }
+        ],
+        "depends_on": []
+      },
+      {
+        "item_id": "价格文件",
+        "title": "价格文件-标项一",
+        "output_filename_prefix": "价格文件-标项一",
+        "sections": [
+          {
+            "section_id": "s9",
+            "title": "报价表",
+            "chapter_source": "第三章",
+            "matched_doc_type": "pricing_table",
+            "confidence": 0.94,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求提交报价表，与 pricing_table DocType 语义一致"
+          },
+          {
+            "section_id": "s10",
+            "title": "技术偏离表",
+            "chapter_source": "第四章",
+            "matched_doc_type": "tech_deviation_table",
+            "confidence": 0.9,
+            "action": "use_existing_builder",
+            "fallback_mode": null,
+            "reasoning": "招标文件要求填写技术偏离表，与 tech_deviation_table DocType 语义一致"
+          }
+        ],
+        "depends_on": [
+          "商务技术文件"
+        ]
+      }
+    ],
+    "capability_gaps": []
+  }
+}

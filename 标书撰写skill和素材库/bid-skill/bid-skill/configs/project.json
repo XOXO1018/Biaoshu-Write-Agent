@@ -1,0 +1,20 @@
+{
+  "disclosure_mode": "conservative_none",
+  "skip_shareholder_expansion": "true",
+  "experience_type": "房产土地",
+  "upgrade": {
+    "plan_agent_enabled": true,
+    "parallel_execution_enabled": false,
+    "max_parallel_items": 3,
+    "monitoring": {
+      "enabled": true,
+      "log_level": "INFO",
+      "retention_days": 30
+    },
+    "self_learning": {
+      "prompt_optimization_enabled": true,
+      "capability_auto_register_enabled": true,
+      "match_experience_enabled": true
+    }
+  }
+}
